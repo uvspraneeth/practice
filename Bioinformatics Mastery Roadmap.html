@@ -1,0 +1,860 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bioinformatics Mastery Roadmap</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Newsreader:opsz,wght@6..72,500;6..72,650&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F2F5F4; --surface:#FFFFFF; --surface2:#E9EFEE; --ink:#17212B; --muted:#55636E; --line:#D3DCDD;
+  --accent:#17698A; --accent-ink:#FFFFFF; --mark:#FFF3C4;
+  --A:#2E9B4E; --C:#2F6BD0; --G:#CF8410; --T:#C63E37;
+  color-scheme:light;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0F171E; --surface:#15202A; --surface2:#1B2935; --ink:#E2E9EE; --muted:#97A6B2; --line:#283845;
+    --accent:#62B6D6; --accent-ink:#06141B; --mark:#3A3415;
+    --A:#4CC46F; --C:#6A9BF0; --G:#F0A93A; --T:#EE6A61;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0F171E; --surface:#15202A; --surface2:#1B2935; --ink:#E2E9EE; --muted:#97A6B2; --line:#283845;
+  --accent:#62B6D6; --accent-ink:#06141B; --mark:#3A3415;
+  --A:#4CC46F; --C:#6A9BF0; --G:#F0A93A; --T:#EE6A61;
+  color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 16px);scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 "Atkinson Hyperlegible",system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:var(--accent);text-underline-offset:2px}
+a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:3px}
+code,kbd{font:400 .86em/1.4 "JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;background:var(--surface2);padding:.1em .35em;border-radius:4px}
+pre{font:400 .82rem/1.5 "JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;background:var(--surface2);padding:.9rem 1rem;border-radius:6px;overflow-x:auto;max-width:100%}
+pre code{background:none;padding:0}
+h1,h2,h3,h4{font-family:Newsreader,Georgia,"Times New Roman",serif;font-weight:650;line-height:1.2;margin:0}
+
+.layout{display:grid;grid-template-columns:290px minmax(0,1fr);min-height:100%}
+aside{position:sticky;top:env(safe-area-inset-top,0px);height:100vh;overflow-y:auto;border-right:1px solid var(--line);background:var(--surface);padding:1.4rem 1.2rem 2rem}
+aside h2{font-size:1.25rem;margin-bottom:.2rem}
+.overall{font-size:.9rem;color:var(--muted);margin:.2rem 0 .7rem}
+.track{display:flex;gap:3px;margin-bottom:1.2rem}
+.track span{flex:1;height:22px;background:var(--surface2);border-radius:2px;position:relative;overflow:hidden}
+.track i{position:absolute;inset:auto 0 0 0;height:0;transition:height .3s}
+.track b{position:absolute;inset:0;display:grid;place-items:center;font:600 .66rem "JetBrains Mono",monospace;color:var(--muted);z-index:1}
+.toc{list-style:none;margin:0;padding:0;font-size:.93rem}
+.toc li{margin:0}
+.toc a{display:flex;justify-content:space-between;gap:.5rem;padding:.32rem .5rem;border-radius:5px;color:var(--ink);text-decoration:none}
+.toc a:hover{background:var(--surface2)}
+.toc .sub a{padding-left:1.3rem;font-size:.88rem}
+.toc .pct{color:var(--muted);font-variant-numeric:tabular-nums;font-size:.8rem}
+.toc .grp{margin:1rem 0 .3rem;padding:0 .5rem;color:var(--muted);font-size:.82rem}
+.tools{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:1.3rem}
+button{font:inherit;font-size:.82rem;background:var(--surface2);color:var(--ink);border:1px solid var(--line);border-radius:5px;padding:.3rem .6rem;cursor:pointer}
+button:hover{border-color:var(--accent)}
+
+main{padding:2.5rem clamp(1rem,4vw,3.5rem) 5rem;max-width:62rem}
+.hero{margin-bottom:2.5rem;border-bottom:1px solid var(--line);padding-bottom:1.8rem}
+.hero h1{font-size:clamp(2.1rem,5vw,3.3rem);letter-spacing:-.01em}
+.seq{font:600 .95rem/1 "JetBrains Mono",monospace;letter-spacing:.18em;margin:.9rem 0 1rem;white-space:nowrap;overflow:hidden;text-overflow:clip}
+.seq .a{color:var(--A)}.seq .c{color:var(--C)}.seq .g{color:var(--G)}.seq .t{color:var(--T)}
+.hero p{max-width:68ch;margin:.5rem 0}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(13rem,1fr));gap:.4rem 1.5rem;margin-top:1rem;font-size:.95rem}
+.facts div{border-left:3px solid var(--line);padding-left:.7rem}
+.facts strong{display:block}
+
+section{margin:3rem 0}
+section>h2{font-size:1.85rem;margin-bottom:.4rem}
+section>.lede{color:var(--muted);max-width:68ch;margin:0 0 1.2rem}
+p,li{max-width:72ch}
+
+details.phase{background:var(--surface);border:1px solid var(--line);border-radius:8px;margin:.8rem 0;scroll-margin-top:16px}
+details.phase>summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:2.6rem 1fr auto;align-items:center;gap:.8rem;padding:.9rem 1rem}
+details.phase>summary::-webkit-details-marker{display:none}
+.num{width:2.4rem;height:2.4rem;border-radius:50%;display:grid;place-items:center;font:600 1rem "JetBrains Mono",monospace;color:#fff;background:var(--nc,var(--accent))}
+.ttl{font-family:Newsreader,Georgia,serif;font-size:1.3rem;font-weight:650;line-height:1.2}
+.ttl small{display:block;font-family:"Atkinson Hyperlegible",sans-serif;font-size:.85rem;font-weight:400;color:var(--muted);margin-top:.15rem}
+.pp{font-size:.82rem;color:var(--muted);font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+.pp::after{content:"";display:block;height:4px;margin-top:4px;border-radius:2px;background:linear-gradient(90deg,var(--nc,var(--accent)) var(--w,0%),var(--surface2) var(--w,0%));width:5rem;margin-left:auto}
+details.phase[open]>summary{border-bottom:1px solid var(--line)}
+.body{padding:.4rem 1.2rem 1.3rem}
+.body h4{font-size:1.08rem;margin:1.3rem 0 .45rem;color:var(--ink)}
+.body ul{padding-left:1.2rem;margin:.3rem 0}
+.body li{margin:.2rem 0}
+.tbl{overflow-x:auto;max-width:100%}
+table{border-collapse:collapse;width:100%;font-size:.92rem}
+th,td{text-align:left;vertical-align:top;padding:.45rem .6rem;border-bottom:1px solid var(--line)}
+th{font-weight:700;color:var(--muted);font-size:.84rem}
+.paid{display:inline-block;font-size:.72rem;font-weight:700;padding:.05rem .4rem;border-radius:3px;background:var(--mark);color:var(--ink);border:1px solid var(--line);margin-left:.3rem;vertical-align:1px}
+.chk{display:grid;grid-template-columns:1.3rem 1fr;gap:.5rem;align-items:start;padding:.32rem 0;cursor:pointer}
+.chk input{width:1.05rem;height:1.05rem;margin:.25rem 0 0;accent-color:var(--accent);cursor:pointer}
+.chk input:checked+span{color:var(--muted);text-decoration:line-through;text-decoration-color:var(--line)}
+.milestone{border-left:4px solid var(--nc,var(--accent));background:var(--surface2);padding:.7rem 1rem;border-radius:0 6px 6px 0;margin:.4rem 0}
+.milestone .chk{padding:0}
+.note{font-size:.92rem;color:var(--muted)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:1rem 1.2rem;margin:.8rem 0}
+.card h3{font-size:1.25rem;margin-bottom:.3rem}
+.card dl{display:grid;grid-template-columns:8.5rem 1fr;gap:.25rem .9rem;margin:.6rem 0 0;font-size:.95rem}
+.card dt{color:var(--muted)}
+.card dd{margin:0}
+@media (max-width:560px){.card dl{grid-template-columns:1fr}.card dt{margin-top:.4rem}}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(18rem,1fr));gap:.4rem 2rem}
+
+@media (max-width:900px){
+  .layout{grid-template-columns:1fr}
+  aside{position:static;height:auto;border-right:0;border-bottom:1px solid var(--line)}
+  .toc{columns:2;column-gap:1rem}
+  .toc li{break-inside:avoid}
+}
+@media (max-width:520px){.toc{columns:1}details.phase>summary{grid-template-columns:2.4rem 1fr}.pp{grid-column:2;text-align:left}.pp::after{margin-left:0}}
+</style>
+</head>
+<body>
+<div class="layout">
+<aside aria-label="Contents and progress">
+  <h2>Your progress</h2>
+  <div class="overall" id="overall">0 of 0 items done</div>
+  <div class="track" id="track" aria-hidden="true"></div>
+  <nav>
+  <ul class="toc">
+    <li><a href="#plan">Plan and pace</a></li>
+    <li class="grp">Core roadmap</li>
+    <li class="sub"><a href="#p0">0 Refresher and setup <span class="pct" data-pct="p0"></span></a></li>
+    <li class="sub"><a href="#p1">1 Linux, Bash, Git <span class="pct" data-pct="p1"></span></a></li>
+    <li class="sub"><a href="#p2">2 Biology and sequences <span class="pct" data-pct="p2"></span></a></li>
+    <li class="sub"><a href="#p3">3 R and omics statistics <span class="pct" data-pct="p3"></span></a></li>
+    <li class="sub"><a href="#p4">4 NGS and variants <span class="pct" data-pct="p4"></span></a></li>
+    <li class="sub"><a href="#p5">5 RNA-seq <span class="pct" data-pct="p5"></span></a></li>
+    <li class="sub"><a href="#p6">6 Pipelines and compute <span class="pct" data-pct="p6"></span></a></li>
+    <li class="sub"><a href="#p7">7 Single-cell <span class="pct" data-pct="p7"></span></a></li>
+    <li class="sub"><a href="#p8">8 Breadth: meta, epi, protein <span class="pct" data-pct="p8"></span></a></li>
+    <li class="sub"><a href="#p9">9 Specialize and capstone <span class="pct" data-pct="p9"></span></a></li>
+    <li class="grp">After the core</li>
+    <li><a href="#portfolio">Portfolio projects <span class="pct" data-pct="portfolio"></span></a></li>
+    <li><a href="#tracks">Specialization tracks</a></li>
+    <li><a href="#career">Breaking in <span class="pct" data-pct="career"></span></a></li>
+    <li><a href="#mistakes">Mistakes and what top people do</a></li>
+  </ul>
+  </nav>
+  <div class="tools">
+    <button type="button" id="expand">Expand all</button>
+    <button type="button" id="collapse">Collapse all</button>
+    <button type="button" id="theme">Theme: auto</button>
+    <button type="button" id="reset">Reset progress</button>
+  </div>
+</aside>
+
+<main>
+<header class="hero" id="plan">
+  <h1>Bioinformatics, from rusty data scientist to working practitioner</h1>
+  <div class="seq" aria-hidden="true"><span class="a">A</span><span class="t">T</span><span class="g">G</span><span class="c">C</span><span class="c">C</span><span class="a">A</span><span class="t">T</span><span class="g">G</span><span class="g">G</span><span class="a">A</span><span class="c">C</span><span class="t">T</span><span class="a">A</span><span class="g">G</span><span class="c">C</span><span class="t">T</span><span class="a">A</span><span class="a">A</span><span class="g">G</span><span class="c">C</span><span class="t">T</span><span class="g">G</span><span class="a">A</span><span class="c">C</span><span class="t">T</span><span class="a">A</span><span class="g">G</span><span class="c">C</span><span class="t">T</span><span class="g">G</span><span class="a">A</span><span class="c">C</span><span class="t">T</span><span class="a">A</span><span class="g">G</span><span class="t">T</span><span class="a">A</span><span class="g">G</span></div>
+  <p>Ten sequential phases, each built around exercises on real public data and ending in a milestone you push to GitHub. Biology is introduced only when the next exercise needs it. Tick boxes as you go; progress is saved in this browser.</p>
+  <div class="facts">
+    <div><strong>Pace assumed</strong>10 hours a week (2 weeknight sessions + one 5-hour weekend block)</div>
+    <div><strong>Core duration</strong>~46 weeks; ~12–14 months including specialization</div>
+    <div><strong>Hireable for analyst roles</strong>after Phase 6 plus 3 portfolio projects (~8–9 months)</div>
+    <div><strong>Hardware</strong>Laptop with 16 GB RAM, Linux/macOS or WSL2; a cloud VM for Phases 4–7</div>
+  </div>
+  <p class="note">At 6 h/week multiply durations by ~1.7; at 15 h/week by ~0.7. Don’t compress Phases 4 and 5: that’s where most of the job lives.</p>
+</header>
+
+<section id="roadmap">
+<h2>Core roadmap</h2>
+<p class="lede">Rule for every phase: no exercise is “done” until the code is in a Git repo with a README that says what data, what command, what result.</p>
+
+<!-- PHASE 0 -->
+<details class="phase" id="p0" data-sec="p0" style="--nc:var(--A)">
+<summary><span class="num">0</span><span class="ttl">Refresher and setup<small>Python, stats and SQL, retuned on expression data</small></span><span class="pp">3 weeks, ~30 h</span></summary>
+<div class="body">
+<h4>By the end you can</h4>
+<ul>
+<li>Load and reshape a gene-expression matrix in pandas (genes × samples, wide ↔ long), join it to metadata, and plot it.</li>
+<li>Run a per-gene two-group test across 20,000 genes, correct with Benjamini–Hochberg, and explain p-value vs FDR.</li>
+<li>Do PCA and hierarchical clustering on samples and spot outliers or batch structure.</li>
+<li>Query a live public genomics database with SQL and pull gene annotations into Python.</li>
+</ul>
+<h4>Biology needed (30 minutes)</h4>
+<ul><li>A gene is a DNA region that can be copied into RNA; “expression” is roughly how much RNA a cell makes from it. Microarrays and RNA-seq measure this. That’s all for now.</li></ul>
+<h4>Tools and best resource</h4>
+<div class="tbl"><table>
+<tr><th>Topic</th><th>Best resource</th></tr>
+<tr><td>Environment</td><td><a href="https://github.com/conda-forge/miniforge">Miniforge</a> (conda + mamba), VS Code, Jupyter</td></tr>
+<tr><td>Python data stack</td><td><a href="https://jakevdp.github.io/PythonDataScienceHandbook/">Python Data Science Handbook</a>, chapters 2–4 only (NumPy, pandas, matplotlib)</td></tr>
+<tr><td>Stats for biology</td><td><a href="http://genomicsclass.github.io/book/">Data Analysis for the Life Sciences</a> (Irizarry &amp; Love): inference, multiple testing, distance/PCA chapters. Use <a href="https://www.youtube.com/@statquest">StatQuest</a> for any concept that doesn’t click.</td></tr>
+<tr><td>SQL refresh</td><td><a href="https://sqlbolt.com/">SQLBolt</a> (2 hours), then practise on <a href="https://www.ensembl.org/info/data/mysql.html">Ensembl’s public MySQL server</a> and <a href="https://genome.ucsc.edu/goldenPath/help/mysql.html">UCSC’s</a></td></tr>
+</table></div>
+<h4>Exercises</h4>
+<label class="chk"><input type="checkbox"><span>Install Miniforge; create env <code>mamba create -n bio python=3.12 pandas numpy scipy statsmodels scikit-learn matplotlib seaborn jupyterlab geoparse sqlalchemy pymysql psycopg</code>. Export it to <code>environment.yml</code>.</span></label>
+<label class="chk"><input type="checkbox"><span>Download the series matrix for <a href="https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE2034">GEO GSE2034</a> (breast tumours, relapse vs no relapse) with <a href="https://geoparse.readthedocs.io/">GEOparse</a>. Build tidy <code>expr</code> and <code>meta</code> DataFrames.</span></label>
+<label class="chk"><input type="checkbox"><span>QC: distribution per sample (boxplots), check whether data are log-scaled, sample–sample correlation heatmap.</span></label>
+<label class="chk"><input type="checkbox"><span>Implement Welch’s t-test for every probe vectorised in NumPy (no loop), then BH correction by hand; verify against <code>statsmodels.stats.multitest</code>.</span></label>
+<label class="chk"><input type="checkbox"><span>Shuffle the labels and rerun: count how many “significant” genes appear under the null with raw p &lt; 0.05 vs FDR &lt; 0.05. Write two sentences on what you saw.</span></label>
+<label class="chk"><input type="checkbox"><span>PCA on the top 1,000 most variable probes, coloured by relapse status and by ER status.</span></label>
+<label class="chk"><input type="checkbox"><span>SQL: connect to <code>ensembldb.ensembl.org</code> (user <code>anonymous</code>), find the current <code>homo_sapiens_core_*</code> database, count protein-coding genes per chromosome, and list the 10 longest genes. Copy the gene table into your local PostgreSQL.</span></label>
+<h4>Milestone</h4>
+<div class="milestone"><label class="chk"><input type="checkbox"><span><strong>“DE from scratch” notebook:</strong> GSE2034 relapse vs no relapse; QC, normalization check, vectorised tests, BH, volcano plot, PCA, and a top-genes table annotated by joining probe → gene symbol → Ensembl coordinates in PostgreSQL. Pushed to GitHub with README and environment file.</span></label></div>
+<h4>Ready to move on when</h4>
+<label class="chk"><input type="checkbox"><span>You can explain, without notes, why 20,000 tests at p &lt; 0.05 gives ~1,000 false hits and how BH controls that.</span></label>
+<label class="chk"><input type="checkbox"><span>You write GROUP BY, JOIN and window-function queries without looking them up.</span></label>
+</div>
+</details>
+
+<!-- PHASE 1 -->
+<details class="phase" id="p1" data-sec="p1" style="--nc:var(--C)">
+<summary><span class="num">1</span><span class="ttl">Linux, Bash, Git and environments<small>The daily working surface of every bioinformatician</small></span><span class="pp">3 weeks, ~30 h</span></summary>
+<div class="body">
+<h4>By the end you can</h4>
+<ul>
+<li>Process multi-gigabyte text files with pipes, <code>grep</code>, <code>awk</code>, <code>sed</code>, <code>cut</code>, <code>sort</code>, <code>uniq</code>, <code>zcat</code> without loading them into memory.</li>
+<li>Write robust Bash scripts (<code>set -euo pipefail</code>, arguments, loops over samples, logging).</li>
+<li>Work on a remote machine: <code>ssh</code>, <code>scp</code>/<code>rsync</code>, <code>tmux</code>, file permissions, background jobs.</li>
+<li>Use Git properly: branches, meaningful commits, <code>.gitignore</code> for data, pull requests.</li>
+</ul>
+<h4>Biology needed</h4>
+<ul><li>A genome file (FASTA) is just DNA letters A/C/G/T; an annotation file (GFF) lists where genes sit on it; a FASTQ is raw sequencing reads plus per-base quality scores. GC content = fraction of G+C.</li></ul>
+<h4>Tools and best resource</h4>
+<div class="tbl"><table>
+<tr><th>Topic</th><th>Best resource</th></tr>
+<tr><td>Shell basics</td><td><a href="https://datacarpentry.org/shell-genomics/">Data Carpentry: Introduction to the Command Line for Genomics</a> (bio-specific Software Carpentry)</td></tr>
+<tr><td>Shell depth</td><td><a href="https://linuxcommand.org/tlcl.php">The Linux Command Line</a> (Shotts), free PDF: chapters on redirection, expansion, regex, scripting</td></tr>
+<tr><td>Git</td><td><a href="https://swcarpentry.github.io/git-novice/">Software Carpentry: Version Control with Git</a></td></tr>
+<tr><td>Data skills, the book</td><td><a href="https://www.oreilly.com/library/view/bioinformatics-data-skills/9781449367480/">Bioinformatics Data Skills</a> (Buffalo)<span class="paid">Paid</span> best single book for Phases 1 and 4; read chapters 3, 5, 7, 12</td></tr>
+<tr><td>Sequence CLI</td><td><a href="https://bioinf.shenwei.me/seqkit/">seqkit</a> docs</td></tr>
+</table></div>
+<h4>Exercises</h4>
+<label class="chk"><input type="checkbox"><span>If on Windows, install WSL2 Ubuntu. Work through the Data Carpentry shell lesson using its E. coli dataset.</span></label>
+<label class="chk"><input type="checkbox"><span>Download <em>E. coli</em> K-12 MG1655 genome FASTA + GFF (<a href="https://www.ncbi.nlm.nih.gov/datasets/genome/GCF_000005845.2/">GCF_000005845.2</a>). With awk only: count features by type, compute gene length distribution, find the 10 longest genes, count genes per strand.</span></label>
+<label class="chk"><input type="checkbox"><span>One-liner GC content of the whole genome; then GC in 10 kb windows (awk or <code>seqkit sliding</code> + <code>seqkit fx2tab -n -g</code>).</span></label>
+<label class="chk"><input type="checkbox"><span>Fetch FASTQ for SRR2584863 from <a href="https://www.ebi.ac.uk/ena/browser/home">ENA</a> with <code>wget</code>/<code>curl</code>. Write <code>fastq_stats.sh</code> that reports read count, mean length, and mean quality for any gzipped FASTQ given as an argument.</span></label>
+<label class="chk"><input type="checkbox"><span>Spin up a free-tier cloud VM (or any Linux box), connect via SSH keys, run a job in <code>tmux</code>, disconnect, reconnect.</span></label>
+<label class="chk"><input type="checkbox"><span>Git: create a repo, make a feature branch, open and merge a PR on your own repo; write a <code>.gitignore</code> excluding <code>data/</code> and <code>results/</code>.</span></label>
+<h4>Milestone</h4>
+<div class="milestone"><label class="chk"><input type="checkbox"><span><strong><code>ecoli-genome-explorer</code> repo:</strong> Bash scripts + a <code>Makefile</code> that downloads data, computes genome stats, gene length and GC-window tables, and calls a Python plotting script. <code>make all</code> reproduces everything on a clean machine with your <code>environment.yml</code>.</span></label></div>
+<h4>Ready to move on when</h4>
+<label class="chk"><input type="checkbox"><span>You can explain pipes, stdout vs stderr, exit codes and what each flag in <code>set -euo pipefail</code> prevents.</span></label>
+<label class="chk"><input type="checkbox"><span>Given an unfamiliar tab-separated file, you can summarise any column in under a minute from the shell.</span></label>
+</div>
+</details>
+
+<!-- PHASE 2 -->
+<details class="phase" id="p2" data-sec="p2" style="--nc:var(--G)">
+<summary><span class="num">2</span><span class="ttl">Molecular biology and sequence analysis<small>The biology core, learned through code</small></span><span class="pp">5 weeks, ~50 h</span></summary>
+<div class="body">
+<h4>By the end you can</h4>
+<ul>
+<li>Fetch sequences and annotations programmatically from NCBI, Ensembl and UniProt.</li>
+<li>Translate DNA, find ORFs, compute composition, and reason about what a mutation does to a protein.</li>
+<li>Run BLAST from the command line and interpret e-values and alignments.</li>
+<li>Build a multiple sequence alignment and a phylogenetic tree, and explain what the tree claims.</li>
+<li>Convert between 0-based and 1-based coordinates without errors.</li>
+</ul>
+<h4>Biology needed</h4>
+<ul>
+<li>DNA structure, base pairing, strands (+/−), reverse complement.</li>
+<li>Central dogma: replication, transcription, translation; codons, reading frames, start/stop codons.</li>
+<li>Gene structure: promoter, exons, introns, UTRs, splicing; transcripts vs genes.</li>
+<li>Mutation types: synonymous, missense, nonsense, frameshift, splice-site, regulatory.</li>
+<li>Genomes and reference assemblies (GRCh38, T2T-CHM13), chromosomes, contigs.</li>
+<li>Homology, orthologs vs paralogs; protein domains; why conserved = likely functional.</li>
+</ul>
+<h4>Tools and best resource</h4>
+<div class="tbl"><table>
+<tr><th>Topic</th><th>Best resource</th></tr>
+<tr><td>Molecular biology</td><td><a href="https://www.khanacademy.org/science/ap-biology">Khan Academy AP Biology</a>, units on molecular genetics and gene expression. Reference: <a href="https://www.ncbi.nlm.nih.gov/books/NBK21054/">Molecular Biology of the Cell, 4th ed.</a> (free on NCBI Bookshelf), Part II chapters 4–7.</td></tr>
+<tr><td>Algorithms by doing</td><td><a href="https://rosalind.info/problems/list-view/">Rosalind</a>: Python Village, then Bioinformatics Stronghold</td></tr>
+<tr><td>Algorithms, structured</td><td><a href="https://www.coursera.org/specializations/bioinformatics">UCSD Bioinformatics Specialization</a> (Coursera, audit free; certificate <span class="paid">Paid</span>), courses 1–2. Companion book: <a href="https://www.bioinformaticsalgorithms.org/">Bioinformatics Algorithms</a> (Compeau &amp; Pevzner)<span class="paid">Paid</span></td></tr>
+<tr><td>Biopython</td><td><a href="https://biopython.org/wiki/Documentation">Biopython Tutorial &amp; Cookbook</a>: Seq, SeqIO, Entrez, BLAST, AlignIO, Phylo chapters</td></tr>
+<tr><td>Databases/APIs</td><td><a href="https://rest.ensembl.org/">Ensembl REST</a>, <a href="https://www.uniprot.org/help/api">UniProt REST</a>, <a href="https://www.ncbi.nlm.nih.gov/datasets/">NCBI Datasets</a>, <a href="https://www.ncbi.nlm.nih.gov/books/NBK279690/">BLAST+ manual</a></td></tr>
+<tr><td>MSA and trees</td><td><a href="https://mafft.cbrc.jp/alignment/software/">MAFFT</a>, <a href="http://www.iqtree.org/">IQ-TREE</a> (read its beginner tutorial)</td></tr>
+</table></div>
+<h4>Exercises</h4>
+<label class="chk"><input type="checkbox"><span>Rosalind: all Python Village + first 25 Stronghold problems (DNA, RNA, REVC, GC, HAMM, PROT, SUBS, ORF, SPLC, LCSM…). Solve in plain Python first, then redo 5 with Biopython.</span></label>
+<label class="chk"><input type="checkbox"><span>Use Ensembl REST to pull all transcripts and exons of human <em>TP53</em>; plot the exon structure of the canonical transcript; translate the CDS and check it matches UniProt P04637.</span></label>
+<label class="chk"><input type="checkbox"><span>Download a reviewed protein you don’t recognise from UniProt; run <code>blastp</code> locally against a downloaded Swiss-Prot database; identify its family and explain the top hits’ e-values.</span></label>
+<label class="chk"><input type="checkbox"><span>Fetch cytochrome c from 15 species (UniProt query), align with MAFFT, build a tree with IQ-TREE (ModelFinder + 1000 ultrafast bootstraps), render with Biopython Phylo or ETE.</span></label>
+<label class="chk"><input type="checkbox"><span>Take a BED interval and a GFF interval for the same exon; show the coordinate off-by-one and write a tested conversion function.</span></label>
+<label class="chk"><input type="checkbox"><span>Write a script that, given a reference CDS and a single nucleotide change, reports the codon change and classifies it (synonymous / missense / nonsense).</span></label>
+<h4>Milestone</h4>
+<div class="milestone"><label class="chk"><input type="checkbox"><span><strong>SARS-CoV-2 spike evolution tool:</strong> download ~60 genomes spanning major lineages from <a href="https://www.ncbi.nlm.nih.gov/labs/virus/vssi/">NCBI Virus</a>; extract spike; align to reference <a href="https://www.ncbi.nlm.nih.gov/nuccore/NC_045512.2">NC_045512.2</a>; output an amino-acid mutation table (e.g. D614G, N501Y) per genome; build a tree; cross-check calls against <a href="https://clades.nextstrain.org/">Nextclade</a>. Package as a CLI (<code>argparse</code>, <code>pyproject.toml</code>) with <code>pytest</code> tests.</span></label></div>
+<h4>Ready to move on when</h4>
+<label class="chk"><input type="checkbox"><span>You can explain why an intronic variant might still be pathogenic, and why a synonymous one usually isn’t.</span></label>
+<label class="chk"><input type="checkbox"><span>You can say what an e-value of 1e-50 vs 0.5 means and why it depends on database size.</span></label>
+</div>
+</details>
+
+<!-- PHASE 3 -->
+<details class="phase" id="p3" data-sec="p3" style="--nc:var(--T)">
+<summary><span class="num">3</span><span class="ttl">R, Bioconductor and statistics for omics<small>Most omics statistics tooling lives in R; you need both languages</small></span><span class="pp">4 weeks, ~40 h</span></summary>
+<div class="body">
+<h4>By the end you can</h4>
+<ul>
+<li>Use tidyverse and ggplot2 fluently; write reports in Quarto.</li>
+<li>Work with Bioconductor containers (<code>SummarizedExperiment</code>, <code>GRanges</code>).</li>
+<li>Build design matrices (including interactions and batch terms) and interpret coefficients.</li>
+<li>Explain and diagnose overdispersion, batch effects, confounding and the need for biological replicates.</li>
+<li>Run a full limma analysis on microarray data from GEO.</li>
+</ul>
+<h4>Biology needed</h4>
+<ul><li>Experimental design: biological vs technical replicates, batch, confounding (e.g. all treated samples processed on day 2), paired designs (same patient before/after).</li></ul>
+<h4>Tools and best resource</h4>
+<div class="tbl"><table>
+<tr><th>Topic</th><th>Best resource</th></tr>
+<tr><td>R and tidyverse</td><td><a href="https://r4ds.hadley.nz/">R for Data Science, 2e</a>: Whole Game section + Transform + Visualize</td></tr>
+<tr><td>Omics statistics</td><td><a href="https://www.huber.embl.de/msmb/">Modern Statistics for Modern Biology</a> (Holmes &amp; Huber), chapters 1–8: the best single resource for this phase</td></tr>
+<tr><td>Linear models</td><td><a href="http://genomicsclass.github.io/book/">Data Analysis for the Life Sciences</a>, linear models chapter (design matrices)</td></tr>
+<tr><td>Bioconductor</td><td><a href="https://bioconductor.org/packages/release/bioc/html/limma.html">limma User’s Guide</a>, <a href="https://bioconductor.org/packages/release/bioc/html/GEOquery.html">GEOquery</a>, <a href="https://quarto.org/">Quarto</a></td></tr>
+</table></div>
+<h4>Exercises</h4>
+<label class="chk"><input type="checkbox"><span>Redo your Phase 0 GSE2034 analysis in R with GEOquery + limma; compare gene lists with your Python version and explain differences (moderated vs plain t).</span></label>
+<label class="chk"><input type="checkbox"><span>With the <a href="https://bioconductor.org/packages/release/data/experiment/html/airway.html">airway</a> package: explore the <code>SummarizedExperiment</code>; write design matrices for <code>~dex</code>, <code>~cell + dex</code>, <code>~cell * dex</code>; state what each coefficient means.</span></label>
+<label class="chk"><input type="checkbox"><span>Simulate counts (Poisson vs negative binomial) and plot mean–variance; show why Poisson underestimates variance.</span></label>
+<label class="chk"><input type="checkbox"><span>Simulate a perfectly confounded batch design and show that no model can rescue it; then a balanced one and correct with <code>limma::removeBatchEffect</code> for plots only.</span></label>
+<label class="chk"><input type="checkbox"><span>MSMB end-of-chapter exercises for chapters 1, 2, 6, 7, 8.</span></label>
+<h4>Milestone</h4>
+<div class="milestone"><label class="chk"><input type="checkbox"><span><strong>Reproduce a published microarray result:</strong> pick a GEO dataset with a paper that reports a DE gene list; reproduce it with limma in a Quarto report (QC, design, contrasts, DE, heatmap); report how closely you match and why it differs.</span></label></div>
+<h4>Ready to move on when</h4>
+<label class="chk"><input type="checkbox"><span>You can write and interpret a model with an interaction term and a batch covariate.</span></label>
+<label class="chk"><input type="checkbox"><span>You can explain why n = 2 per group is nearly useless and n = 3 is a bare minimum.</span></label>
+</div>
+</details>
+
+<!-- PHASE 4 -->
+<details class="phase" id="p4" data-sec="p4" style="--nc:var(--A)">
+<summary><span class="num">4</span><span class="ttl">NGS fundamentals and variant calling<small>Reads → alignments → variants → annotation, benchmarked against truth</small></span><span class="pp">6 weeks, ~60 h</span></summary>
+<div class="body">
+<h4>By the end you can</h4>
+<ul>
+<li>QC and trim raw reads; align short reads (BWA-MEM2) and long reads (minimap2).</li>
+<li>Read SAM flags, CIGAR strings and MAPQ by eye; sort, index, mark duplicates, compute coverage.</li>
+<li>Call germline SNVs/indels with GATK and bcftools, filter them, and annotate consequences.</li>
+<li>Benchmark a call set against Genome in a Bottle truth and report precision, recall, F1.</li>
+<li>Explain how BWT/FM-index aligners work at a conceptual level.</li>
+</ul>
+<h4>Biology needed</h4>
+<ul>
+<li>Sequencing technologies: Illumina short reads (paired-end, insert size), PacBio HiFi, Oxford Nanopore; their error profiles.</li>
+<li>Library prep, PCR duplicates, coverage/depth, why exomes and targeted panels differ from whole genomes.</li>
+<li>Diploidy, heterozygous vs homozygous genotypes, germline vs somatic variants, SNVs, indels, structural variants, copy number.</li>
+<li>Population variation basics: allele frequency, common vs rare variants, why gnomAD matters.</li>
+</ul>
+<h4>Tools and best resource</h4>
+<div class="tbl"><table>
+<tr><th>Topic</th><th>Best resource</th></tr>
+<tr><td>First pipeline</td><td><a href="https://datacarpentry.org/wrangling-genomics/">Data Carpentry: Data Wrangling and Processing for Genomics</a> (E. coli variant calling end to end)</td></tr>
+<tr><td>Alignment theory</td><td><a href="https://www.langmead-lab.org/teaching-materials/">Ben Langmead’s teaching materials</a>: indexing, BWT, FM-index lectures</td></tr>
+<tr><td>File formats</td><td><a href="https://samtools.github.io/hts-specs/SAMv1.pdf">SAM specification</a> (sections 1–1.4) and VCF spec at the same site; <a href="https://www.htslib.org/">samtools/bcftools docs</a></td></tr>
+<tr><td>Germline calling</td><td><a href="https://gatk.broadinstitute.org/hc/en-us/sections/360007226651-Best-Practices-Workflows">GATK Best Practices</a>: germline short variant discovery</td></tr>
+<tr><td>Visual alternative</td><td><a href="https://training.galaxyproject.org/">Galaxy Training Network</a>: variant analysis tutorials (use to see each step’s purpose before scripting it)</td></tr>
+<tr><td>Truth sets</td><td><a href="https://www.nist.gov/programs-projects/genome-bottle">Genome in a Bottle</a>, <a href="https://github.com/Illumina/hap.py">hap.py</a></td></tr>
+<tr><td>Annotation/viewing</td><td><a href="https://www.ensembl.org/info/docs/tools/vep/index.html">Ensembl VEP</a>, <a href="https://igv.org/">IGV</a>, bedtools</td></tr>
+</table></div>
+<h4>Exercises</h4>
+<label class="chk"><input type="checkbox"><span>Complete the Data Carpentry wrangling-genomics lesson (Lenski E. coli: FastQC → trimming → BWA → bcftools) as a Bash script, not interactively.</span></label>
+<label class="chk"><input type="checkbox"><span>Take 5 reads from your BAM and decode FLAG, CIGAR, MAPQ, and tags by hand; confirm with <code>samtools flags</code>.</span></label>
+<label class="chk"><input type="checkbox"><span>Download GIAB HG002 Illumina reads, subset to chr20 (or a 5 Mb region to fit your laptop), align with BWA-MEM2 to GRCh38, mark duplicates, compute depth with <code>mosdepth</code>.</span></label>
+<label class="chk"><input type="checkbox"><span>Call variants with GATK HaplotypeCaller and with bcftools; run hap.py against the GIAB truth VCF + confident-region BED; tabulate SNV vs indel precision/recall.</span></label>
+<label class="chk"><input type="checkbox"><span>Open 5 false positives and 5 false negatives in IGV; classify the cause (low complexity, low MAPQ, strand bias, indel near homopolymer…).</span></label>
+<label class="chk"><input type="checkbox"><span>Annotate with VEP; filter to rare (gnomAD AF &lt; 0.01) protein-altering variants.</span></label>
+<label class="chk"><input type="checkbox"><span>Optional: assemble a bacterial genome from Nanopore reads with Flye, assess with QUAST/BUSCO.</span></label>
+<h4>Milestone</h4>
+<div class="milestone"><label class="chk"><input type="checkbox"><span><strong>Benchmarked germline pipeline:</strong> HG002 chr20, two callers, hap.py metrics table, IGV screenshots of characteristic errors, a short write-up of where each caller fails. This becomes Portfolio Project 2.</span></label></div>
+<h4>Ready to move on when</h4>
+<label class="chk"><input type="checkbox"><span>You can explain duplicates, base-quality recalibration, and why indels in repeats are hard.</span></label>
+<label class="chk"><input type="checkbox"><span>Shown a VCF line, you can state genotype, depth, allele balance and whether you trust it.</span></label>
+</div>
+</details>
+
+<!-- PHASE 5 -->
+<details class="phase" id="p5" data-sec="p5" style="--nc:var(--C)">
+<summary><span class="num">5</span><span class="ttl">Bulk RNA-seq and transcriptomics<small>The most common analysis request in industry and academia</small></span><span class="pp">5 weeks, ~50 h</span></summary>
+<div class="body">
+<h4>By the end you can</h4>
+<ul>
+<li>Go from raw FASTQ to gene-level counts using salmon (pseudo-alignment) or STAR + featureCounts.</li>
+<li>Run DESeq2 (and limma-voom) with correct designs, shrunken fold changes and diagnostics.</li>
+<li>Do pathway/gene-set enrichment (GSEA, over-representation) and interpret it honestly.</li>
+<li>Pull large public cohorts (TCGA via recount3) and analyse them.</li>
+</ul>
+<h4>Biology needed</h4>
+<ul>
+<li>Transcription and its regulation; alternative splicing and isoforms; mRNA processing (polyA tail).</li>
+<li>Library types: polyA-selected vs ribo-depleted; stranded vs unstranded; read depth requirements.</li>
+<li>Gene sets and pathways: GO, KEGG, Reactome, MSigDB Hallmarks.</li>
+<li>For the airway data: glucocorticoids (dexamethasone) and what an anti-inflammatory response looks like transcriptionally.</li>
+</ul>
+<h4>Tools and best resource</h4>
+<div class="tbl"><table>
+<tr><th>Topic</th><th>Best resource</th></tr>
+<tr><td>Whole workflow</td><td><a href="https://bioconductor.org/packages/release/workflows/html/rnaseqGene.html">Bioconductor rnaseqGene workflow</a> (Love, Anders, Huber et al.): best single resource</td></tr>
+<tr><td>Teaching-style course</td><td><a href="https://hbctraining.github.io/main/">Harvard Chan Bioinformatics Core training</a>: DGE workshop (salmon + DESeq2)</td></tr>
+<tr><td>DESeq2 reference</td><td><a href="https://bioconductor.org/packages/release/bioc/vignettes/DESeq2/inst/doc/DESeq2.html">DESeq2 vignette</a>, including the FAQ section</td></tr>
+<tr><td>Quantification</td><td><a href="https://salmon.readthedocs.io/">salmon docs</a>, tximport</td></tr>
+<tr><td>Enrichment</td><td><a href="https://bioconductor.org/packages/release/bioc/html/fgsea.html">fgsea</a> + <a href="https://www.gsea-msigdb.org/gsea/msigdb">MSigDB</a></td></tr>
+<tr><td>Public cohorts</td><td><a href="https://rna.recount.bio/">recount3</a>, <a href="https://sra-explorer.info/">SRA Explorer</a> for FASTQ links</td></tr>
+</table></div>
+<h4>Exercises</h4>
+<label class="chk"><input type="checkbox"><span>Download the airway FASTQs (<a href="https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE52778">GSE52778</a>) via ENA; run FastQC/fastp + MultiQC; quantify with salmon against GENCODE transcripts with a decoy-aware index.</span></label>
+<label class="chk"><input type="checkbox"><span>tximport → DESeq2 with <code>~cell + dex</code>; compare your results with the packaged airway counts; explain any differences.</span></label>
+<label class="chk"><input type="checkbox"><span>Diagnostics: size factors, dispersion plot, VST + PCA, MA plot before and after <code>lfcShrink</code>, p-value histogram.</span></label>
+<label class="chk"><input type="checkbox"><span>Run the same contrast with limma-voom and edgeR; compute overlap and examine discordant genes.</span></label>
+<label class="chk"><input type="checkbox"><span>GSEA with Hallmark gene sets on ranked stats; confirm known glucocorticoid-response genes (e.g. <em>FKBP5</em>, <em>TSC22D3</em>) behave as expected.</span></label>
+<label class="chk"><input type="checkbox"><span>recount3: TCGA-BRCA tumour vs matched normal (paired design), top pathways, compare with literature.</span></label>
+<h4>Milestone</h4>
+<div class="milestone"><label class="chk"><input type="checkbox"><span><strong>End-to-end RNA-seq report</strong> on a GEO dataset you choose (not airway, ≥3 replicates per group): raw FASTQ → QC → quantification → DE → GSEA → a one-page biological interpretation a wet-lab scientist could act on. This becomes Portfolio Project 3.</span></label></div>
+<h4>Ready to move on when</h4>
+<label class="chk"><input type="checkbox"><span>You can explain size factors, dispersion shrinkage, LFC shrinkage, and why TPM shouldn’t feed DE testing.</span></label>
+<label class="chk"><input type="checkbox"><span>You can spot a failed sample or a batch problem from PCA and QC plots and say what you’d do.</span></label>
+</div>
+</details>
+
+<!-- PHASE 6 -->
+<details class="phase" id="p6" data-sec="p6" style="--nc:var(--G)">
+<summary><span class="num">6</span><span class="ttl">Pipelines, containers, HPC and cloud<small>Turning scripts into reproducible, scalable workflows</small></span><span class="pp">4 weeks, ~40 h</span></summary>
+<div class="body">
+<h4>By the end you can</h4>
+<ul>
+<li>Write a Snakemake workflow and a Nextflow DSL2 workflow; run nf-core pipelines with custom configs.</li>
+<li>Build Docker images, convert to Apptainer, and pin tool versions.</li>
+<li>Submit and monitor SLURM jobs; run a pipeline on a cloud VM and estimate its cost.</li>
+<li>Add CI (tests + workflow dry-run) to a repo.</li>
+</ul>
+<h4>Biology needed</h4>
+<ul><li>None new. Consolidate Phases 4–5.</li></ul>
+<h4>Tools and best resource</h4>
+<div class="tbl"><table>
+<tr><th>Topic</th><th>Best resource</th></tr>
+<tr><td>Snakemake</td><td><a href="https://snakemake.readthedocs.io/en/stable/tutorial/tutorial.html">Official Snakemake tutorial</a></td></tr>
+<tr><td>Nextflow</td><td><a href="https://training.nextflow.io/">Nextflow training</a> (Hello Nextflow, then nf-core track); <a href="https://nf-co.re/">nf-core</a> docs</td></tr>
+<tr><td>Containers</td><td><a href="https://docs.docker.com/get-started/">Docker Get Started</a>; <a href="https://apptainer.org/docs/user/latest/">Apptainer user guide</a> (HPC clusters rarely allow Docker)</td></tr>
+<tr><td>HPC</td><td><a href="https://www.hpc-carpentry.org/">HPC Carpentry</a>: Introduction to HPC (SLURM)</td></tr>
+<tr><td>Packages</td><td><a href="https://bioconda.github.io/">Bioconda</a></td></tr>
+<tr><td>CI</td><td><a href="https://docs.github.com/en/actions">GitHub Actions docs</a></td></tr>
+</table></div>
+<h4>Exercises</h4>
+<label class="chk"><input type="checkbox"><span>Port your Phase 4 pipeline to Snakemake: one rule per step, per-rule conda envs, config file for samples, <code>--dry-run</code> DAG image.</span></label>
+<label class="chk"><input type="checkbox"><span>Run <a href="https://nf-co.re/rnaseq">nf-core/rnaseq</a> with <code>-profile test,docker</code>, then on your Phase 5 dataset; compare its counts with yours.</span></label>
+<label class="chk"><input type="checkbox"><span>Write a small Nextflow DSL2 pipeline (FastQC → salmon → MultiQC) with process-level containers.</span></label>
+<label class="chk"><input type="checkbox"><span>Dockerize your SARS-CoV-2 CLI, push to GitHub Container Registry, pull and run it with Apptainer.</span></label>
+<label class="chk"><input type="checkbox"><span>SLURM practice: use a university/institute cluster if you have any access; otherwise run a local SLURM test cluster in Docker and submit array jobs.</span></label>
+<label class="chk"><input type="checkbox"><span>GitHub Actions: run pytest and <code>snakemake -n</code> on every push using a tiny test dataset committed to the repo.</span></label>
+<h4>Milestone</h4>
+<div class="milestone"><label class="chk"><input type="checkbox"><span><strong>One-command reproducible pipeline:</strong> your RNA-seq or variant pipeline in Snakemake or Nextflow, containerized, with test data, CI badge, and a documented cloud run (instance type, runtime, cost). A stranger can clone and reproduce your figures.</span></label></div>
+<h4>Ready to move on when</h4>
+<label class="chk"><input type="checkbox"><span>A friend clones your repo and gets identical results with one command and no help from you.</span></label>
+<label class="chk"><input type="checkbox"><span>You can explain resume/caching behaviour in your workflow manager and why pinned versions matter.</span></label>
+</div>
+</details>
+
+<!-- PHASE 7 -->
+<details class="phase" id="p7" data-sec="p7" style="--nc:var(--T)">
+<summary><span class="num">7</span><span class="ttl">Single-cell transcriptomics<small>The highest-demand analysis skill in current job postings</small></span><span class="pp">5 weeks, ~50 h</span></summary>
+<div class="body">
+<h4>By the end you can</h4>
+<ul>
+<li>Process droplet data from raw counts: QC, doublet and ambient RNA handling, normalization, HVGs, dimensionality reduction, clustering.</li>
+<li>Integrate samples (Harmony, scVI) and judge integration quality.</li>
+<li>Annotate cell types with markers and reference-based tools; defend every label.</li>
+<li>Do condition comparisons correctly with pseudobulk DE and compositional analysis.</li>
+</ul>
+<h4>Biology needed</h4>
+<ul>
+<li>Cell types vs cell states; marker genes; differentiation and trajectories.</li>
+<li>Immune basics for PBMCs: T cells (CD4/CD8), B cells, NK cells, monocytes, dendritic cells; interferon response.</li>
+<li>10x Genomics chemistry: barcodes, UMIs, empty droplets, doublets, ambient RNA, dropout.</li>
+</ul>
+<h4>Tools and best resource</h4>
+<div class="tbl"><table>
+<tr><th>Topic</th><th>Best resource</th></tr>
+<tr><td>Whole field (Python)</td><td><a href="https://www.sc-best-practices.org/">Single-cell Best Practices</a> (Theis lab): best single resource; follow it chapter by chapter</td></tr>
+<tr><td>R ecosystem</td><td><a href="https://bioconductor.org/books/release/OSCA/">Orchestrating Single-Cell Analysis with Bioconductor</a>; Seurat vignettes</td></tr>
+<tr><td>Core libraries</td><td><a href="https://scanpy.readthedocs.io/">scanpy</a> + AnnData, <a href="https://scvi-tools.org/">scvi-tools</a>, CellTypist, scDblFinder</td></tr>
+<tr><td>Data</td><td><a href="https://www.10xgenomics.com/datasets">10x public datasets</a>, <a href="https://cellxgene.cziscience.com/">CZ CELLxGENE</a></td></tr>
+</table></div>
+<h4>Exercises</h4>
+<label class="chk"><input type="checkbox"><span>Reproduce the scanpy PBMC 3k tutorial, then redo it from the raw matrix making every QC threshold an explicit, justified choice.</span></label>
+<label class="chk"><input type="checkbox"><span>Run STARsolo or alevin-fry on a small 10x FASTQ set to understand what happens upstream of the count matrix.</span></label>
+<label class="chk"><input type="checkbox"><span>Download <a href="https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE96583">GSE96583</a> (Kang 2018, IFN-β-stimulated vs control PBMCs); integrate with Harmony and with scVI; compare with batch/biology metrics (scib-metrics).</span></label>
+<label class="chk"><input type="checkbox"><span>Annotate with markers and with CellTypist; resolve disagreements by inspecting marker expression.</span></label>
+<label class="chk"><input type="checkbox"><span>Do cell-level Wilcoxon DE and pseudobulk DESeq2 for stim vs ctrl in CD14 monocytes; compare the number of hits and explain the inflation.</span></label>
+<h4>Milestone</h4>
+<div class="milestone"><label class="chk"><input type="checkbox"><span><strong>Kang 2018 reanalysis:</strong> QC → integration → annotation → per-cell-type pseudobulk DE → interferon-response interpretation, as a reproducible repo with figures. This becomes Portfolio Project 5.</span></label></div>
+<h4>Ready to move on when</h4>
+<label class="chk"><input type="checkbox"><span>You can explain pseudoreplication and why pseudobulk is the default for condition DE.</span></label>
+<label class="chk"><input type="checkbox"><span>You can tell over-integration (lost biology) from under-integration (batch-driven clusters).</span></label>
+</div>
+</details>
+
+<!-- PHASE 8 -->
+<details class="phase" id="p8" data-sec="p8" style="--nc:var(--A)">
+<summary><span class="num">8</span><span class="ttl">Breadth: metagenomics, epigenomics, protein structure and ML<small>Two weeks each, enough to pick a specialization knowingly</small></span><span class="pp">6 weeks, ~60 h</span></summary>
+<div class="body">
+<h4>By the end you can</h4>
+<ul>
+<li>Profile a microbiome (amplicon and shotgun), compute diversity, and test differential abundance properly.</li>
+<li>Call peaks from ChIP-seq/ATAC-seq, make signal tracks, and run motif analysis.</li>
+<li>Retrieve, predict and assess protein structures; train a simple model on protein language-model embeddings.</li>
+</ul>
+<h4>Biology needed</h4>
+<ul>
+<li><strong>Metagenomics:</strong> bacterial taxonomy, 16S rRNA gene as a barcode, why microbiome data are compositional.</li>
+<li><strong>Epigenomics:</strong> chromatin, nucleosomes, open vs closed chromatin, histone marks (H3K4me3, H3K27ac, H3K27me3), transcription factors and binding motifs, enhancers vs promoters.</li>
+<li><strong>Structure:</strong> amino acid properties, primary → quaternary structure, folding, domains, binding sites, what pLDDT and PAE measure.</li>
+</ul>
+<h4>Tools and best resource</h4>
+<div class="tbl"><table>
+<tr><th>Topic</th><th>Best resource</th></tr>
+<tr><td>Amplicon</td><td><a href="https://benjjneb.github.io/dada2/tutorial.html">DADA2 tutorial</a> (R) or <a href="https://qiime2.org/">QIIME 2</a> “Moving Pictures” tutorial</td></tr>
+<tr><td>Shotgun</td><td><a href="https://github.com/biobakery/biobakery/wiki">bioBakery tutorials</a> (MetaPhlAn, HUMAnN), <a href="https://github.com/DerrickWood/kraken2">Kraken2</a>/Bracken; data from <a href="https://www.ebi.ac.uk/metagenomics">MGnify</a></td></tr>
+<tr><td>ChIP/ATAC</td><td>Galaxy Training ChIP-seq/ATAC-seq tutorials, then <a href="https://nf-co.re/atacseq">nf-core/atacseq</a>; <a href="https://github.com/macs3-project/MACS">MACS3</a>, <a href="https://deeptools.readthedocs.io/">deepTools</a>; data from <a href="https://www.encodeproject.org/">ENCODE</a></td></tr>
+<tr><td>Structure basics</td><td><a href="https://pdb101.rcsb.org/">PDB-101</a>; <a href="https://www.ebi.ac.uk/training/online/courses/alphafold/">EMBL-EBI AlphaFold course</a> (free)</td></tr>
+<tr><td>Structure tools</td><td><a href="https://www.rcsb.org/">RCSB PDB</a>, <a href="https://alphafold.ebi.ac.uk/">AlphaFold DB</a>, <a href="https://github.com/sokrypton/ColabFold">ColabFold</a>, <a href="https://www.cgl.ucsf.edu/chimerax/">ChimeraX</a></td></tr>
+<tr><td>Protein ML</td><td><a href="https://github.com/facebookresearch/esm">ESM</a> embeddings + scikit-learn; benchmarks at <a href="https://proteingym.org/">ProteinGym</a></td></tr>
+</table></div>
+<h4>Exercises</h4>
+<label class="chk"><input type="checkbox"><span>Metagenomics (wk 1–2): DADA2 on the tutorial MiSeq SOP data; then MetaPhlAn on ~10 shotgun samples from an IBD study in MGnify/ENA; alpha/beta diversity; differential abundance with a compositional method (ANCOM-BC or MaAsLin2).</span></label>
+<label class="chk"><input type="checkbox"><span>Epigenomics (wk 3–4): ENCODE H3K27ac ChIP-seq for one cell line: align, call peaks with MACS3, compare with ENCODE’s peaks (Jaccard via bedtools), plot TSS-centred profiles with deepTools, motif enrichment with HOMER or MEME.</span></label>
+<label class="chk"><input type="checkbox"><span>Structure (wk 5): pick a disease gene; compare its PDB structure with the AlphaFold model (RMSD in ChimeraX); map ClinVar pathogenic missense variants onto the structure and note where they cluster.</span></label>
+<label class="chk"><input type="checkbox"><span>Protein ML (wk 6): embed one ProteinGym deep-mutational-scan dataset with ESM-2 (small model on CPU/Colab); train ridge regression on embeddings; compare against zero-shot ESM log-likelihood ratios; report Spearman ρ.</span></label>
+<h4>Milestone</h4>
+<div class="milestone"><label class="chk"><input type="checkbox"><span><strong>Write a one-page comparison</strong> of the three areas: what you enjoyed, what felt hardest, and which job ads you’d want. Pick your Phase 9 specialization from it.</span></label></div>
+<h4>Ready to move on when</h4>
+<label class="chk"><input type="checkbox"><span>You can explain why relative abundances can’t be tested like ordinary counts.</span></label>
+<label class="chk"><input type="checkbox"><span>You can read an AlphaFold model’s pLDDT/PAE and say which regions you’d trust.</span></label>
+</div>
+</details>
+
+<!-- PHASE 9 -->
+<details class="phase" id="p9" data-sec="p9" style="--nc:var(--C)">
+<summary><span class="num">9</span><span class="ttl">Specialization and capstone<small>Depth in one track plus a publication-grade project</small></span><span class="pp">8–12 weeks, ~100 h</span></summary>
+<div class="body">
+<h4>By the end you can</h4>
+<ul>
+<li>Work at the level of a junior specialist in one track (see <a href="#tracks">tracks</a>): know its standard pipelines, its pitfalls, and its current literature.</li>
+<li>Reproduce a key figure from a recent paper in that area, and extend it with one new question.</li>
+</ul>
+<h4>How to run this phase</h4>
+<ul>
+<li>Weeks 1–3: work through the track’s core resource (listed per track).</li>
+<li>Weeks 2–4 (overlapping): read 10 recent papers in the area; for each, note dataset, methods, and one weakness.</li>
+<li>Weeks 4–12: capstone. Choose a 2023–2026 paper with public data and code. Reproduce one main figure, then ask one question the authors didn’t.</li>
+</ul>
+<h4>Exercises</h4>
+<label class="chk"><input type="checkbox"><span>Complete the track’s core resource.</span></label>
+<label class="chk"><input type="checkbox"><span>Annotated reading list of 10 papers in your repo’s wiki.</span></label>
+<label class="chk"><input type="checkbox"><span>Make one merged contribution to an open-source tool used in your track (see <a href="#career">Breaking in</a>).</span></label>
+<h4>Milestone</h4>
+<div class="milestone"><label class="chk"><input type="checkbox"><span><strong>Capstone:</strong> reproduced figure + your extension, as a workflow-managed repo, a Quarto/Jupyter report, and a 1,500-word blog post or preprint-style write-up. Present it once (journal club, meetup, or recorded 10-minute talk).</span></label></div>
+<h4>Ready to move on when</h4>
+<label class="chk"><input type="checkbox"><span>You can take an unfamiliar dataset in your track and produce a defensible analysis plan in an hour.</span></label>
+</div>
+</details>
+</section>
+
+<section id="portfolio" data-sec="portfolio">
+<h2>Portfolio projects</h2>
+<p class="lede">Seven projects, ordered by difficulty. Projects 1, 2, 3, 5 grow out of phase milestones; polish them rather than starting over. Three finished projects beat seven half-done ones.</p>
+
+<div class="card">
+<h3>1. Viral genomic surveillance toolkit</h3>
+<label class="chk"><input type="checkbox"><span>Done and published on GitHub</span></label>
+<dl>
+<dt>Scope</dt><dd>Mutation calling, lineage-defining mutation table and phylogeny for SARS-CoV-2 (or influenza/mpox) genomes; packaged CLI.</dd>
+<dt>Data</dt><dd>NCBI Virus, reference NC_045512.2, Nextclade for validation.</dd>
+<dt>Tools</dt><dd>Biopython, MAFFT, IQ-TREE, pytest, Docker.</dd>
+<dt>Hiring manager looks for</dt><dd>Correct coordinates and reference handling, tests, packaging, a clear README with one-command usage, validation against an established tool.</dd>
+</dl></div>
+
+<div class="card">
+<h3>2. Benchmarked germline variant calling</h3>
+<label class="chk"><input type="checkbox"><span>Done and published on GitHub</span></label>
+<dl>
+<dt>Scope</dt><dd>FASTQ → VCF on GIAB HG002 (chr20 or whole exome), two callers, stratified benchmarking (difficult regions vs easy), error analysis.</dd>
+<dt>Data</dt><dd>GIAB HG002 reads and v4.2.1 truth set, GRCh38, GIAB stratification BEDs.</dd>
+<dt>Tools</dt><dd>BWA-MEM2, GATK, DeepVariant, bcftools, hap.py, Snakemake.</dd>
+<dt>Hiring manager looks for</dt><dd>That you measured accuracy against truth instead of assuming it; understanding of why errors occur; workflow manager usage.</dd>
+</dl></div>
+
+<div class="card">
+<h3>3. Bulk RNA-seq: raw reads to biology</h3>
+<label class="chk"><input type="checkbox"><span>Done and published on GitHub</span></label>
+<dl>
+<dt>Scope</dt><dd>Full DE + enrichment on a public dataset with a real biological question; nf-core/rnaseq upstream, your own DESeq2 downstream.</dd>
+<dt>Data</dt><dd>A GEO/SRA study with ≥3 replicates per group (search GEO for “RNA-seq” + a disease you find interesting).</dd>
+<dt>Tools</dt><dd>nf-core/rnaseq, DESeq2, fgsea, Quarto.</dd>
+<dt>Hiring manager looks for</dt><dd>Sound design and diagnostics, not just a volcano plot; an interpretation a biologist could use; honest caveats.</dd>
+</dl></div>
+
+<div class="card">
+<h3>4. TCGA multi-omics survival and subtype analysis</h3>
+<label class="chk"><input type="checkbox"><span>Done and published on GitHub</span></label>
+<dl>
+<dt>Scope</dt><dd>Build a PostgreSQL database of clinical, mutation and expression data for one cancer type; survival analysis by mutation status and expression signature; a classifier for molecular subtype with proper validation.</dd>
+<dt>Data</dt><dd><a href="https://portal.gdc.cancer.gov/">GDC</a>, <a href="https://www.cbioportal.org/">cBioPortal</a>, <a href="https://xenabrowser.net/">UCSC Xena</a>.</dd>
+<dt>Tools</dt><dd>PostgreSQL, pandas, <a href="https://lifelines.readthedocs.io/">lifelines</a> or R survival, scikit-learn, maftools.</dd>
+<dt>Hiring manager looks for</dt><dd>Clean data modelling (your SQL strength), handling of censoring and confounders (stage, age), no data leakage, calibrated claims.</dd>
+</dl></div>
+
+<div class="card">
+<h3>5. Single-cell atlas integration and condition DE</h3>
+<label class="chk"><input type="checkbox"><span>Done and published on GitHub</span></label>
+<dl>
+<dt>Scope</dt><dd>Integrate multiple donors/studies, annotate cell types, pseudobulk DE between conditions, compositional changes.</dd>
+<dt>Data</dt><dd>Kang 2018 (GSE96583), then a larger multi-donor dataset from CELLxGENE.</dd>
+<dt>Tools</dt><dd>scanpy, scvi-tools, CellTypist, DESeq2 (pseudobulk), scib-metrics.</dd>
+<dt>Hiring manager looks for</dt><dd>Justified QC, integration evaluated with metrics, pseudobulk not cell-level tests, annotations backed by marker evidence.</dd>
+</dl></div>
+
+<div class="card">
+<h3>6. Shotgun metagenomics: IBD vs healthy gut</h3>
+<label class="chk"><input type="checkbox"><span>Done and published on GitHub</span></label>
+<dl>
+<dt>Scope</dt><dd>Taxonomic and functional profiling, diversity, compositional differential abundance with covariates, Nextflow pipeline.</dd>
+<dt>Data</dt><dd><a href="https://ibdmdb.org/">IBDMDB / HMP2</a> or an IBD study in MGnify.</dd>
+<dt>Tools</dt><dd>fastp, host read removal, MetaPhlAn, HUMAnN, Kraken2/Bracken, MaAsLin2, Nextflow.</dd>
+<dt>Hiring manager looks for</dt><dd>Awareness of compositionality and host contamination; repeated-measures handling; scalable pipeline.</dd>
+</dl></div>
+
+<div class="card">
+<h3>7. Protein variant-effect prediction with language models</h3>
+<label class="chk"><input type="checkbox"><span>Done and published on GitHub</span></label>
+<dl>
+<dt>Scope</dt><dd>Predict deep-mutational-scan fitness from ESM-2 embeddings; compare zero-shot vs supervised vs simple baselines (BLOSUM, conservation); map predictions onto AlphaFold structures.</dd>
+<dt>Data</dt><dd><a href="https://proteingym.org/">ProteinGym</a> DMS assays, AlphaFold DB, ClinVar for external validation.</dd>
+<dt>Tools</dt><dd>PyTorch, fair-esm, scikit-learn, ChimeraX/py3Dmol, Weights &amp; Biases (optional).</dd>
+<dt>Hiring manager looks for</dt><dd>Leakage-aware splits (by position or protein, not random mutants), strong baselines, honest error bars, a structural sanity check.</dd>
+</dl></div>
+
+<div class="card">
+<h3>8. Capstone (from Phase 9)</h3>
+<label class="chk"><input type="checkbox"><span>Done and published on GitHub</span></label>
+<dl>
+<dt>Scope</dt><dd>Reproduce and extend a recent paper in your specialization.</dd>
+<dt>Hiring manager looks for</dt><dd>Independent scientific judgement: you found a gap and addressed it, end to end.</dd>
+</dl></div>
+</section>
+
+<section id="tracks">
+<h2>Specialization tracks</h2>
+<p class="lede">Pick one primary track for Phase 9 and keep one adjacent track as secondary. Demand and pay are highest where biology meets software engineering or ML.</p>
+
+<div class="card"><h3>Genomics and population genetics</h3><dl>
+<dt>Deepen</dt><dd>Joint calling, structural variants, long-read genomics (PacBio/ONT), GWAS, PRS, population structure, imputation.</dd>
+<dt>Core resource</dt><dd><a href="https://github.com/MareesAT/GWA_tutorial">Marees et al. GWAS tutorial</a> with <a href="https://www.cog-genomics.org/plink/2.0/">PLINK 2</a>; data from <a href="https://www.internationalgenome.org/">1000 Genomes</a>, <a href="https://gnomad.broadinstitute.org/">gnomAD</a>; <a href="https://nf-co.re/sarek">nf-core/sarek</a>.</dd>
+<dt>Leads to</dt><dd>Genomics scientist at sequencing companies, population biobanks, agri-genomics, academic genome centres.</dd>
+</dl></div>
+
+<div class="card"><h3>Transcriptomics</h3><dl>
+<dt>Deepen</dt><dd>Isoform/splicing analysis (rMATS, long-read isoforms), time-course and complex designs, multi-omics integration (MOFA+), biomarker discovery.</dd>
+<dt>Core resource</dt><dd>Bioconductor workflows and the <a href="https://bioconductor.org/packages/release/bioc/html/limma.html">limma</a> guide’s advanced designs; recount3/GTEx for practice.</dd>
+<dt>Leads to</dt><dd>Bioinformatics scientist in pharma target discovery and translational research; core facility analyst.</dd>
+</dl></div>
+
+<div class="card"><h3>Single-cell and spatial</h3><dl>
+<dt>Deepen</dt><dd>Multiome (RNA+ATAC), CITE-seq, trajectories and RNA velocity, cell–cell communication, spatial transcriptomics (Visium, Xenium, MERFISH), atlas-scale analysis.</dd>
+<dt>Core resource</dt><dd>Remaining chapters of <a href="https://www.sc-best-practices.org/">Single-cell Best Practices</a>; <a href="https://squidpy.readthedocs.io/">squidpy</a>; <a href="https://scverse.org/">scverse</a> ecosystem.</dd>
+<dt>Leads to</dt><dd>Computational biologist in immunology/oncology biotechs, cell-atlas consortia; currently the most-requested analysis skill in biotech job ads.</dd>
+</dl></div>
+
+<div class="card"><h3>Proteomics and structural bioinformatics</h3><dl>
+<dt>Deepen</dt><dd>Mass-spec data processing (DDA/DIA), quantification and statistics, PTMs; structure prediction, complexes, protein design basics.</dd>
+<dt>Core resource</dt><dd>Galaxy proteomics tutorials, <a href="https://nf-co.re/quantms">nf-core/quantms</a>, <a href="https://bioconductor.org/packages/release/bioc/html/MSstats.html">MSstats</a>, data from <a href="https://www.ebi.ac.uk/pride/">PRIDE</a>; ColabFold and ChimeraX for structure.</dd>
+<dt>Leads to</dt><dd>Proteomics informatics at pharma and CROs; structural biology groups; protein engineering startups.</dd>
+</dl></div>
+
+<div class="card"><h3>Computational drug discovery</h3><dl>
+<dt>Deepen</dt><dd>Cheminformatics (fingerprints, similarity, QSAR), virtual screening, docking, ADMET prediction, target identification from omics.</dd>
+<dt>Core resource</dt><dd><a href="https://projects.volkamerlab.org/teachopencadd/">TeachOpenCADD</a> (free, notebook-based: best single resource); <a href="https://www.rdkit.org/docs/GettingStartedInPython.html">RDKit</a>, <a href="https://www.ebi.ac.uk/chembl/">ChEMBL</a>, <a href="https://vina.scripps.edu/">AutoDock Vina</a>, <a href="https://tdcommons.ai/">Therapeutics Data Commons</a>.</dd>
+<dt>Leads to</dt><dd>Computational chemist/cheminformatician, CADD scientist at pharma and AI-drug-discovery startups. Chemistry background often expected; your DS skills help on the ML side.</dd>
+</dl></div>
+
+<div class="card"><h3>Machine learning in biology</h3><dl>
+<dt>Deepen</dt><dd>Deep learning on sequences (CNNs/transformers for regulatory genomics), protein/DNA language models, graph models, foundation models for single-cell, rigorous evaluation.</dd>
+<dt>Core resource</dt><dd><a href="https://ocw.mit.edu/courses/6-047-computational-biology-fall-2015/">MIT 6.047 Computational Biology</a> (free) for grounding; then reimplement one model per paper (e.g. a DeepSEA-style CNN on ENCODE data). Book: Deep Learning for the Life Sciences (Ramsundar et al.)<span class="paid">Paid</span>.</dd>
+<dt>Leads to</dt><dd>ML scientist/engineer at AI-bio companies and pharma AI groups. Highest ceiling; strongest competition; PhD common but strong open-source + projects can substitute for engineering roles.</dd>
+</dl></div>
+
+<div class="card"><h3>Clinical bioinformatics</h3><dl>
+<dt>Deepen</dt><dd>Variant interpretation (ACMG/AMP), somatic cancer pipelines, CNV calling from panels/exomes, pharmacogenomics, validation and QA in regulated settings (CAP/CLIA, ISO 15189), data privacy.</dd>
+<dt>Core resource</dt><dd><a href="https://pubmed.ncbi.nlm.nih.gov/25741868/">ACMG/AMP variant interpretation guidelines (Richards 2015)</a>; <a href="https://www.ncbi.nlm.nih.gov/clinvar/">ClinVar</a>, <a href="https://clinicalgenome.org/">ClinGen</a>; nf-core/sarek for somatic calling.</dd>
+<dt>Leads to</dt><dd>Clinical bioinformatician at diagnostic labs and hospitals, variant scientist. Stable demand; values rigour and documentation over novelty; some countries require formal clinical training schemes.</dd>
+</dl></div>
+</section>
+
+<section id="career" data-sec="career">
+<h2>Breaking in</h2>
+
+<h3 style="font-size:1.3rem;margin:1.2rem 0 .4rem">Roles and titles</h3>
+<div class="tbl"><table>
+<tr><th>Title</th><th>What it is</th><th>Typical bar</th></tr>
+<tr><td>Bioinformatics Analyst / Associate</td><td>Runs established pipelines, QC, reports for scientists</td><td>BSc/MSc or strong portfolio; best entry point</td></tr>
+<tr><td>Bioinformatician / Bioinformatics Scientist</td><td>Designs analyses, owns projects end to end</td><td>MSc + experience, or PhD</td></tr>
+<tr><td>Computational Biologist</td><td>Question-driven research, new methods</td><td>Usually PhD</td></tr>
+<tr><td>Bioinformatics Engineer / Pipeline Engineer</td><td>Builds production pipelines, cloud infra, LIMS integration</td><td>Strong software skills; degree less important</td></tr>
+<tr><td>Data Scientist (biotech/pharma)</td><td>Omics + clinical + real-world data modelling</td><td>Your DS background is a direct bridge</td></tr>
+<tr><td>Clinical Bioinformatician</td><td>Diagnostic pipelines and variant interpretation</td><td>Often formal clinical training/certification</td></tr>
+<tr><td>ML Scientist / Engineer (bio)</td><td>Models on sequences, structures, cells</td><td>PhD for scientist; engineering roles are portfolio-driven</td></tr>
+</table></div>
+<p class="note">Your fastest realistic entry: Bioinformatics Engineer or biotech Data Scientist, using your DS background plus Phase 6 skills, then grow toward scientist roles.</p>
+
+<h3 style="font-size:1.3rem;margin:1.6rem 0 .4rem">What employers actually test</h3>
+<ul>
+<li><strong>Take-home analysis</strong> (most common): a count matrix or VCF plus a vague question; graded on QC, design choices, caveats, and communication more than on the final list.</li>
+<li><strong>Live coding</strong>: parse FASTA/GFF/VCF, interval overlaps, k-mer counting, pandas/dplyr manipulation; Rosalind-level problems.</li>
+<li><strong>Linux/command-line</strong>: one-liners on tabular data, debugging a failing pipeline step.</li>
+<li><strong>Statistics</strong>: FDR, design matrices, batch effects, why NB models, pseudoreplication.</li>
+<li><strong>Walk us through a project</strong>: every choice, every threshold, what you’d do differently. Expect follow-ups three levels deep.</li>
+<li><strong>Biology reasoning</strong>: “This gene is up 8-fold; what could explain it, and how would you check?”</li>
+<li><strong>Engineering</strong> (engineer roles): workflow managers, containers, cloud cost, testing, code review.</li>
+</ul>
+
+<h3 style="font-size:1.3rem;margin:1.6rem 0 .4rem">GitHub and portfolio checklist</h3>
+<label class="chk"><input type="checkbox"><span>Pinned repos = your 4–6 best projects; profile README with a 3-line summary and links.</span></label>
+<label class="chk"><input type="checkbox"><span>Each repo: README with question, data source with accessions, one-command run, key figure at the top, results summary, limitations.</span></label>
+<label class="chk"><input type="checkbox"><span>Each repo: environment file or container, workflow manager, tests or CI badge, licence, no raw data committed.</span></label>
+<label class="chk"><input type="checkbox"><span>Rendered reports (Quarto/GitHub Pages) for at least 3 projects so reviewers needn’t run anything.</span></label>
+<label class="chk"><input type="checkbox"><span>Two blog posts explaining a project for a mixed audience (personal site, Medium, or LinkedIn).</span></label>
+<label class="chk"><input type="checkbox"><span>CV leads with projects and tools, mapped to the job ad’s wording.</span></label>
+
+<h3 style="font-size:1.3rem;margin:1.6rem 0 .4rem">Communities</h3>
+<ul>
+<li><a href="https://www.biostars.org/">Biostars</a> and <a href="https://bioinformatics.stackexchange.com/">Bioinformatics Stack Exchange</a>: answer questions weekly from Phase 5 on; explaining is the fastest way to find your gaps.</li>
+<li><a href="https://support.bioconductor.org/">Bioconductor support site</a> and Slack; <a href="https://nf-co.re/join">nf-core Slack</a>; <a href="https://scverse.org/">scverse</a> Zulip/discourse.</li>
+<li><a href="https://www.iscb.org/">ISCB</a> and its Student Council Regional Student Groups (open to early-career, not just students): local meetups, conferences, mentoring.</li>
+<li><a href="https://galaxyproject.org/">Galaxy community</a>, GTN contributors; r/bioinformatics for job-market threads.</li>
+</ul>
+
+<h3 style="font-size:1.3rem;margin:1.6rem 0 .4rem">Contributing to open-source bio tools</h3>
+<label class="chk"><input type="checkbox"><span>Start with <a href="https://bioconda.github.io/contributor/index.html">Bioconda recipes</a>: add or update a package; well-documented, quick to merge.</span></label>
+<label class="chk"><input type="checkbox"><span>Write or fix an <a href="https://nf-co.re/modules">nf-core module</a>: structured review process, visible to hiring managers in genomics.</span></label>
+<label class="chk"><input type="checkbox"><span>Fix a documentation issue or “good first issue” in <a href="https://github.com/biopython/biopython">Biopython</a>, scanpy, or a Bioconductor package you used.</span></label>
+<label class="chk"><input type="checkbox"><span>Contribute a tutorial to the <a href="https://training.galaxyproject.org/">Galaxy Training Network</a> or an example notebook to a tool’s docs.</span></label>
+<p class="note">Process: use the tool → hit friction → search issues → comment that you’ll work on it → small PR following the contributing guide. Three small merged PRs beat one abandoned big one.</p>
+
+<h3 style="font-size:1.3rem;margin:1.6rem 0 .4rem">Do you need a degree?</h3>
+<ul>
+<li><strong>Not needed</strong> for analyst, bioinformatics engineer, pipeline engineer and many biotech data-scientist roles, if your portfolio shows end-to-end, reproducible, correct analyses. Your existing DS background counts.</li>
+<li><strong>Usually needed</strong> for “Scientist” titles in pharma and for computational biologist research roles (MSc minimum, PhD common), and for clinical roles in countries with regulated training schemes.</li>
+<li><strong>Alternatives:</strong> part-time or online MSc in bioinformatics; research assistant / staff bioinformatician at a university or institute (often degree-flexible and a strong stepping stone); core-facility roles; internal transfer from a DS role at a biotech or healthcare company; freelance analysis for small labs once you have 3 solid projects.</li>
+<li><strong>Low value:</strong> paid certificates on their own. Use courses for learning, not as credentials.</li>
+</ul>
+</section>
+
+<section id="mistakes">
+<h2>Mistakes and what top people do</h2>
+<div class="two">
+<div>
+<h3 style="font-size:1.25rem;margin:.6rem 0 .3rem">Common beginner mistakes</h3>
+<ul>
+<li>Running tools with default parameters without knowing what they do or what assumptions they make.</li>
+<li>Skipping QC and never looking at raw data, BAMs in IGV, or PCA before testing.</li>
+<li>Mixing genome builds (hg19 vs GRCh38) or annotation versions; chr naming mismatches (<code>chr1</code> vs <code>1</code>).</li>
+<li>Off-by-one coordinate errors between BED (0-based) and GFF/VCF (1-based).</li>
+<li>Treating cells as replicates in single-cell DE; ignoring batch confounding.</li>
+<li>Using TPM/FPKM for differential testing; reporting raw p-values.</li>
+<li>Over-interpreting enrichment results as mechanism.</li>
+<li>Tutorial collecting: finishing courses without producing a single original analysis.</li>
+<li>Ignoring biology: unable to say whether a result is plausible.</li>
+<li>No version control, no recorded versions, results that can’t be regenerated.</li>
+<li>ML on bio data with random splits that leak similar sequences/patients across train and test.</li>
+</ul>
+</div>
+<div>
+<h3 style="font-size:1.25rem;margin:.6rem 0 .3rem">What separates top bioinformaticians</h3>
+<ul>
+<li>Sceptical of every result, their own first; they hunt for the artefact before believing the biology.</li>
+<li>Benchmark against truth or positive controls (GIAB, spike-ins, known biology) as a habit.</li>
+<li>Understand the wet-lab process that produced the data and talk with experimentalists early, ideally before data are generated.</li>
+<li>Translate a vague biological question into a precise, testable analysis plan.</li>
+<li>Write software others can run: tests, workflows, containers, documentation.</li>
+<li>Communicate uncertainty clearly to non-computational audiences.</li>
+<li>Read papers critically, including methods and supplements, and track the field.</li>
+<li>Know when not to use a fancy method; simple, correct, interpretable wins.</li>
+<li>Build domain depth in one biological area so they can generate hypotheses, not only test them.</li>
+</ul>
+</div>
+</div>
+</section>
+</main>
+</div>
+
+<script>
+(function(){
+  var KEY='bio-roadmap-progress-v1', TKEY='bio-roadmap-theme';
+  var state={};
+  try{state=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){state={}}
+  function save(){try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}}
+
+  var secs=[].slice.call(document.querySelectorAll('[data-sec]'));
+  secs.forEach(function(sec){
+    var id=sec.getAttribute('data-sec');
+    [].slice.call(sec.querySelectorAll('input[type=checkbox]')).forEach(function(cb,i){
+      var k=id+'-'+i; cb.dataset.key=k; cb.checked=!!state[k];
+      cb.addEventListener('change',function(){state[k]=cb.checked;save();update();});
+    });
+  });
+
+  var phases=['p0','p1','p2','p3','p4','p5','p6','p7','p8','p9'];
+  var colors=['--A','--C','--G','--T'];
+  var track=document.getElementById('track');
+  phases.forEach(function(p,i){
+    var s=document.createElement('span');
+    s.innerHTML='<i style="background:var('+colors[i%4]+')"></i><b>'+i+'</b>';
+    s.title='Phase '+i;
+    track.appendChild(s);
+  });
+
+  function update(){
+    var total=0,done=0;
+    secs.forEach(function(sec){
+      var id=sec.getAttribute('data-sec');
+      var cbs=sec.querySelectorAll('input[type=checkbox]');
+      var d=0; cbs.forEach(function(c){if(c.checked)d++});
+      total+=cbs.length; done+=d;
+      var pct=cbs.length?Math.round(d/cbs.length*100):0;
+      var t=document.querySelector('[data-pct="'+id+'"]'); if(t)t.textContent=pct+'%';
+      var pp=sec.querySelector(':scope > summary .pp');
+      if(pp){pp.style.setProperty('--w',pct+'%');pp.setAttribute('aria-label',pct+'% complete');}
+      var i=phases.indexOf(id);
+      if(i>-1){track.children[i].firstChild.style.height=pct+'%';}
+    });
+    document.getElementById('overall').textContent=done+' of '+total+' items done ('+(total?Math.round(done/total*100):0)+'%)';
+  }
+  update();
+
+  function openHash(){
+    var id=location.hash.slice(1); if(!id)return;
+    var el=document.getElementById(id); if(!el)return;
+    if(el.tagName==='DETAILS')el.open=true;
+    var p=el.closest('details'); if(p)p.open=true;
+  }
+  window.addEventListener('hashchange',openHash); openHash();
+
+  var dets=document.querySelectorAll('details.phase');
+  document.getElementById('expand').onclick=function(){dets.forEach(function(d){d.open=true})};
+  document.getElementById('collapse').onclick=function(){dets.forEach(function(d){d.open=false})};
+  document.getElementById('reset').onclick=function(){
+    if(!confirm('Clear all ticked items?'))return;
+    state={};save();document.querySelectorAll('input[type=checkbox]').forEach(function(c){c.checked=false});update();
+  };
+
+  var modes=['auto','light','dark'], tb=document.getElementById('theme'), mode='auto';
+  try{mode=localStorage.getItem(TKEY)||'auto'}catch(e){}
+  function applyTheme(){
+    if(mode==='auto')document.documentElement.removeAttribute('data-theme');
+    else document.documentElement.setAttribute('data-theme',mode);
+    tb.textContent='Theme: '+mode;
+  }
+  applyTheme();
+  tb.onclick=function(){mode=modes[(modes.indexOf(mode)+1)%3];try{localStorage.setItem(TKEY,mode)}catch(e){}applyTheme();};
+})();
+</script>
+</body>
+</html>
