@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CCAR-F Scenario Practice Exam</title>
+<meta name="claude:search" content="A plain, printable scenario-based practice exam for the Claude Certified Architect – Foundations certification. Six production scenarios, each with a setup, exhibits such as logs and config, and around ten multiple-choice questions with hidden answers and explanations. Looks like a black-and-white PDF; also called a mock exam or question bank.">
+<style>
+:root{--bg:#fff;--fg:#1a1a1a;--muted:#555;--line:#ccc;--code:#f2f2f2;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1c1c1c;--fg:#e6e6e6;--muted:#aaa;--line:#444;--code:#2a2a2a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1c1c1c;--fg:#e6e6e6;--muted:#aaa;--line:#444;--code:#2a2a2a;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.65 Georgia,"Times New Roman",serif}
+main{max-width:46rem;margin:0 auto;padding:1.5rem 1.1rem 4rem}
+h1{font-size:1.7rem;line-height:1.25;margin:.5rem 0 .25rem}
+h2{font-size:1.35rem;border-bottom:1px solid var(--line);padding-bottom:.25rem;margin-top:3rem}
+h3{font-size:1.05rem;margin:1.5rem 0 .4rem}
+p,li{margin:.35rem 0}
+ul,ol{padding-left:1.4rem}
+code,pre{font-family:Consolas,Menlo,monospace;font-size:.85em;background:var(--code)}
+code{padding:0 .2em}
+pre{padding:.6rem .8rem;overflow-x:auto;line-height:1.45;white-space:pre}
+.setup{border:1px solid var(--line);padding:.4rem 1rem;margin:1rem 0}
+.muted{color:var(--muted)}
+.q{border-top:1px solid var(--line);padding:.7rem 0}
+.q ol{margin:.3rem 0}
+details{margin:.4rem 0 .2rem}
+summary{cursor:pointer;color:var(--muted)}
+summary:focus-visible,a:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+a{color:inherit}
+@media print{details>*{display:block}summary{display:none}h2{break-before:page}}
+</style>
+</head>
+<body>
+<main>
+
+<h1>CCAR-F scenario practice exam</h1>
+<p class="muted">Six scenarios, 62 questions, written in the exam’s style. Not real exam items. The real exam draws 4 of the 6 scenarios; 60 questions in 120 minutes.</p>
+
+<h3>How to use</h3>
+<ul>
+<li>Read the scenario box once, carefully. Every question in that section assumes it.</li>
+<li>Time yourself: one scenario (about 10 questions) in 20 minutes.</li>
+<li>Commit to an answer before opening it. Most wrong options here are reasonable ideas; the right one is the most direct fix for the cause described.</li>
+<li>For each miss, write down the trap: prompt where a guarantee was needed, over-engineering, brute force, or guessing/hiding a failure.</li>
+</ul>
+
+<ol>
+<li><a href="#s1">Customer support resolution agent</a></li>
+<li><a href="#s2">Code generation with Claude Code</a></li>
+<li><a href="#s3">Multi-agent research system</a></li>
+<li><a href="#s4">Developer productivity agent</a></li>
+<li><a href="#s5">Claude Code for continuous integration</a></li>
+<li><a href="#s6">Structured data extraction</a></li>
+</ol>
+
+<!-- ============ SCENARIO 1 ============ -->
+<h2 id="s1">Scenario 1: Customer support resolution agent</h2>
+<div class="setup">
+<p>You run a support agent for an online electronics retailer, built on the Claude Agent SDK. It handles returns, billing disputes and account issues over chat. It has four MCP tools: <code>get_customer</code>, <code>lookup_order</code>, <code>process_refund</code> and <code>escalate_to_human</code>. The business target is 80% first-contact resolution. Company policy: refunds above $500 need a human; identity must be verified before any refund; price adjustments apply only to the retailer’s own past prices.</p>
+<p>Current system prompt (excerpt):</p>
+<pre>You are a helpful support agent. Always verify the customer.
+Refunds over $500 must be approved by a human.
+Escalate if the customer is upset.
+Be concise and friendly.</pre>
+</div>
+
+<div class="q"><p><b>1.1</b> An audit of 4,000 conversations finds 31 refunds above $500 processed without a human. In each case the customer pushed hard (“I’ve been a customer for 10 years, just do it”). What should you change?</p>
+<ol type="A"><li>Add few-shot examples showing the agent politely refusing large refunds under pressure</li><li>Move the $500 rule to the top of the system prompt and mark it as critical</li><li>Add a <code>PreToolUse</code> hook on <code>process_refund</code> that denies amounts above $500 and tells the agent to use <code>escalate_to_human</code></li><li>Have the agent state the refund amount and confirm it against policy before each <code>process_refund</code> call</li></ol>
+<details><summary>Answer</summary><p><b>C.</b> A financial rule that must never fail needs deterministic enforcement. A, B and D all improve compliance a little but stay probabilistic, and pressure is exactly where prompts slip.</p></details></div>
+
+<div class="q"><p><b>1.2</b> First-contact resolution is 61%. Escalation logs show most escalations follow messages like “this is ridiculous” or “I’m so annoyed”, often about issues the agent could have fixed. What is the best change?</p>
+<ol type="A"><li>Add a sentiment classifier and escalate only above a higher anger threshold</li><li>Replace “escalate if the customer is upset” with explicit triggers (explicit request for a human, policy gap, no progress) and add few-shot examples of acknowledging frustration then offering a resolution</li><li>Ask the agent to rate its confidence from 1 to 10 and escalate below 6</li><li>Remove escalation from the prompt and let the agent decide on its own</li></ol>
+<details><summary>Answer</summary><p><b>B.</b> Frustration isn’t a request for a human. Sentiment (A) and self-rated confidence (C) are unreliable proxies for case complexity. D leaves the behaviour undefined.</p></details></div>
+
+<div class="q"><p><b>1.3</b> A customer gives only a name, “Rahul Mehta”. <code>get_customer</code> returns two accounts. One has a recent order for headphones, which the customer mentioned. What should the agent do?</p>
+<ol type="A"><li>Select the account with the headphone order, since it matches the description</li><li>Ask the customer for another identifier, such as the email on the account or the order number</li><li>Escalate because identity is ambiguous</li><li>Look up orders on both accounts and continue with whichever has a return-eligible order</li></ol>
+<details><summary>Answer</summary><p><b>B.</b> With several matches, ask; never guess. A and D are heuristic guesses that risk acting on the wrong account. Escalation (C) is unnecessary when one question resolves it.</p></details></div>
+
+<div class="q"><p><b>1.4</b> The agent offered a customer 15% off because “a competitor sells it cheaper”. Policy only covers the retailer’s own price history and says nothing about competitors. How should you handle this class of request?</p>
+<ol type="A"><li>Add a hook that blocks all discounts</li><li>Tell the agent to refuse every price-match request</li><li>Define requests not covered by policy as an escalation trigger, with a competitor price-match example in the prompt</li><li>Give the agent a tool that checks competitor prices so it can verify claims</li></ol>
+<details><summary>Answer</summary><p><b>C.</b> When policy is silent, a human decides. A blocks legitimate own-site adjustments; B invents a policy; D expands scope instead of following policy.</p></details></div>
+
+<div class="q"><p><b>1.5</b> Human agents say escalated cases arrive with notes like “customer wants refund, please assist”. They can’t see the chat transcript and must re-ask everything. What should the agent send?</p>
+<ol type="A"><li>A link to the full transcript</li><li>A structured summary: customer ID, order ID, issue, root cause, actions already taken, amount, recommended action and escalation reason</li><li>The last ten messages of the conversation</li><li>The note plus a sentiment score</li></ol>
+<details><summary>Answer</summary><p><b>B.</b> The handoff must stand on its own. The human doesn’t have the transcript, and the last ten messages may miss the key facts.</p></details></div>
+
+<div class="q"><p><b>1.6</b> In conversations longer than 30 turns, the agent sometimes quotes the wrong order total. To stay within the context window, turns older than 20 are summarised. Exhibit from a summary: “Customer bought a laptop recently for around $1,200.” The real total was $1,189.40 on 3 Nov. Best fix?</p>
+<ol type="A"><li>Stop summarising and keep full history</li><li>Keep a case-facts block (IDs, exact amounts, dates, status) outside the summarised history and include it in every request</li><li>Instruct the summariser to keep numbers exact</li><li>Call <code>lookup_order</code> again before every reply</li></ol>
+<details><summary>Answer</summary><p><b>B.</b> Progressive summarisation blurs numbers. A eventually overflows; C is probabilistic; D wastes calls and context on every turn.</p></details></div>
+
+<div class="q"><p><b>1.7</b> <code>lookup_order</code> returns 47 fields (warehouse codes, carrier metadata and so on). The agent uses about 5. Long chats hit the context limit. The order service belongs to another team and can’t change this quarter. Best fix?</p>
+<ol type="A"><li>A <code>PostToolUse</code> hook that keeps only the fields the agent needs</li><li>Tell the agent to ignore irrelevant fields</li><li>Move to a model with a larger context window</li><li>Call <code>lookup_order</code> only once per conversation</li></ol>
+<details><summary>Answer</summary><p><b>A.</b> Trim tool output before it reaches the model. B still spends the tokens; C delays the problem; D breaks legitimate re-checks.</p></details></div>
+
+<div class="q"><p><b>1.8</b> Logs show the agent calls <code>lookup_order</code> with an email address, gets a validation error, then gives up. The tool description is “Looks up orders.” Order IDs look like <code>ORD-48213</code>. Best fix?</p>
+<ol type="A"><li>Add automatic retries on validation errors</li><li>Expand the description: accepts an order ID in the form <code>ORD-#####</code>; if you only have an email, call <code>get_customer</code> first to get the customer’s orders</li><li>Make <code>lookup_order</code> accept any string and search all fields</li><li>Add a system prompt rule listing tool call order</li></ol>
+<details><summary>Answer</summary><p><b>B.</b> The description is the selection and usage guide; include input format and when to use another tool first. Retrying (A) repeats the same bad input.</p></details></div>
+
+<div class="q"><p><b>1.9</b> <code>process_refund</code> returns <code>"Operation failed"</code> both when the payment gateway times out and when the order is outside the 30-day return window. The agent retries both three times, then tells the customer “we’re having technical issues”. What should change?</p>
+<ol type="A"><li>Limit retries to one</li><li>Return structured errors: <code>isError</code>, a category (transient vs business), <code>isRetryable</code>, and a message the agent can explain to the customer</li><li>Tell the agent to check the return window itself before calling the tool</li><li>Escalate every failed refund</li></ol>
+<details><summary>Answer</summary><p><b>B.</b> The agent can only choose between retrying and explaining if the error says which it is. C helps one case but leaves the generic error.</p></details></div>
+
+<div class="q"><p><b>1.10</b> Which TWO situations should trigger an immediate call to <code>escalate_to_human</code>, without first attempting a resolution? (Select 2)</p>
+<ol type="A"><li>First message: “I want to talk to a real person about my bill”</li><li>A customer who says the product is “garbage” and asks for a refund</li><li>The agent has tried a resolution and the customer then repeats that they want a human</li><li>A refund of $120 on an eligible order</li></ol>
+<details><summary>Answer</summary><p><b>A and C.</b> Explicit requests for a human are honoured at once. B is dissatisfaction the agent can resolve; D is within scope.</p></details></div>
+
+<div class="q"><p><b>1.11</b> After the line “Always verify the customer” was added, the agent calls <code>get_customer</code> even for “Do you ship to Pune?”, adding latency to simple questions. Best fix?</p>
+<ol type="A"><li>Reword the instruction to scope verification to account, order and payment actions</li><li>Remove <code>get_customer</code> from the toolset</li><li>Add a hook that blocks <code>get_customer</code> when no order is mentioned</li><li>Cache <code>get_customer</code> responses</li></ol>
+<details><summary>Answer</summary><p><b>A.</b> The system prompt wording created an unintended tool association. C is machinery for a wording problem.</p></details></div>
+
+<!-- ============ SCENARIO 2 ============ -->
+<h2 id="s2">Scenario 2: Code generation with Claude Code</h2>
+<div class="setup">
+<p>A 12-person team uses Claude Code on a TypeScript monorepo: <code>apps/web</code>, <code>apps/admin</code>, <code>services/billing</code>, <code>services/search</code> and <code>packages/ui</code>. Test files (<code>*.test.ts</code>, <code>*.test.tsx</code>) live next to source code in every package. The tech lead set Claude Code up on her laptop months ago, and it follows the team’s conventions well for her.</p>
+<p>Current files:</p>
+<pre>~/.claude/CLAUDE.md          (tech lead's machine; 180 lines of team standards)
+CLAUDE.md                   (repo root; 6 lines: build commands)
+.claude/                    (no commands, skills or rules)</pre>
+</div>
+
+<div class="q"><p><b>2.1</b> Three new developers say Claude Code ignores the team’s naming and error-handling conventions for them, but not for the tech lead. Most likely cause and fix?</p>
+<ol type="A"><li>The new developers have older Claude Code versions; upgrade them</li><li>The standards live in the lead’s user-level file; move them into the project CLAUDE.md (or files it imports) in the repo</li><li>The developers should each copy the lead’s file to their own <code>~/.claude/CLAUDE.md</code></li><li>Ask the new developers to run <code>/memory</code> to load the standards</li></ol>
+<details><summary>Answer</summary><p><b>B.</b> User-level files are personal and not in version control. C works today but drifts as soon as the standards change.</p></details></div>
+
+<div class="q"><p><b>2.2</b> After moving the standards, the root CLAUDE.md is 400 lines. Backend services need the API and database rules; frontend apps need the React and accessibility rules; both need the security rules. What structure is best?</p>
+<ol type="A"><li>Keep one 400-line root file so nothing is missed</li><li>Split standards into files under <code>standards/</code> and have each package’s CLAUDE.md import only what it needs with <code>@path</code></li><li>Copy the relevant sections into each package’s CLAUDE.md</li><li>Turn each standard into a slash command developers run when needed</li></ol>
+<details><summary>Answer</summary><p><b>B.</b> Imports keep one source of truth and give each package only its rules. C duplicates; D makes always-needed standards optional.</p></details></div>
+
+<div class="q"><p><b>2.3</b> Test conventions (describe/it blocks, data factories, no database mocks) must apply to every test file, in every package. Which is the best place?</p>
+<ol type="A"><li>A CLAUDE.md in each of the five packages</li><li><code>.claude/rules/testing.md</code> with <code>paths: ["**/*.test.ts", "**/*.test.tsx"]</code></li><li>The root CLAUDE.md</li><li>A <code>/write-tests</code> skill</li></ol>
+<details><summary>Answer</summary><p><b>B.</b> Glob-scoped rules follow the file type wherever it lives, and load only when Claude touches a test. C loads them for every task; A duplicates them five times.</p></details></div>
+
+<div class="q"><p><b>2.4</b> The team wants to replace Moment.js with date-fns. Moment is used in 62 files across all packages, sometimes through a shared wrapper with timezone logic. How should a developer approach this with Claude Code?</p>
+<ol type="A"><li>Direct execution: ask Claude to replace Moment everywhere in one go</li><li>Plan mode to map usages, the wrapper and edge cases and produce a plan; review it; then execute the approved plan</li><li>Direct execution file by file in alphabetical order</li><li>Use the Explore subagent to make the changes</li></ol>
+<details><summary>Answer</summary><p><b>B.</b> Large scope with hidden coupling (the wrapper) calls for plan first, then execute. Explore is for discovery, not edits.</p></details></div>
+
+<div class="q"><p><b>2.5</b> A developer has a stack trace pointing to a missing null check in <code>services/billing/src/invoice.ts</code>, line 88. Which approach fits?</p>
+<ol type="A"><li>Plan mode, then execute</li><li>Direct execution</li><li>Explore subagent first</li><li>Fork the session to try two fixes</li></ol>
+<details><summary>Answer</summary><p><b>B.</b> A single-file, clear, well-understood change.</p></details></div>
+
+<div class="q"><p><b>2.6</b> The team wants a <code>/scaffold-endpoint</code> command that every developer gets on <code>git clone</code>. It should ask for the endpoint name when invoked without one. Which setup?</p>
+<ol type="A"><li><code>~/.claude/skills/scaffold-endpoint/SKILL.md</code> with <code>argument-hint</code></li><li><code>.claude/skills/scaffold-endpoint/SKILL.md</code> in the repo with <code>argument-hint</code> in the frontmatter</li><li>A section in the root CLAUDE.md describing how to scaffold</li><li><code>.claude/skills/scaffold-endpoint/SKILL.md</code> with <code>context: fork</code></li></ol>
+<details><summary>Answer</summary><p><b>B.</b> Project scope shares it; <code>argument-hint</code> prompts for the parameter. A is personal only; D doesn’t ask for an argument.</p></details></div>
+
+<div class="q"><p><b>2.7</b> A <code>/dependency-audit</code> skill reads hundreds of files and prints a long report. After running it, Claude’s answers in the same session get vague and it forgets earlier decisions. Fix?</p>
+<ol type="A"><li>Add <code>context: fork</code> so the skill runs in an isolated subagent and returns a summary</li><li>Restrict the skill with <code>allowed-tools: ["Read","Grep","Glob"]</code></li><li>Run <code>/compact</code> after each audit</li><li>Move the skill to personal scope</li></ol>
+<details><summary>Answer</summary><p><b>A.</b> Isolate verbose work. B limits tools, not output; C compacts after the damage and loses detail.</p></details></div>
+
+<div class="q"><p><b>2.8</b> Two requirements: (1) Claude Code must never run <code>git push</code> without a human approving it; (2) Prettier must run after every file Claude edits. Which configuration fits?</p>
+<ol type="A"><li>Both as rules in CLAUDE.md</li><li>(1) an <code>ask</code> permission rule for <code>Bash(git push *)</code>; (2) a <code>PostToolUse</code> hook with matcher <code>Edit|Write</code> running Prettier</li><li>(1) a <code>PostToolUse</code> hook; (2) a CLAUDE.md rule</li><li>Both as a skill the developer runs before committing</li></ol>
+<details><summary>Answer</summary><p><b>B.</b> Permission rules control whether a tool runs; hooks run an action every time. CLAUDE.md can only ask.</p></details></div>
+
+<div class="q"><p><b>2.9</b> Claude keeps mishandling a data transformation: European dates (<code>03/04/2025</code> means 3 April) and amounts like <code>1.234,50</code>. Two rounds of written explanation didn’t help. Most effective next step?</p>
+<ol type="A"><li>Write an even more detailed explanation of the formats</li><li>Give 2–3 concrete input/output examples, including the edge cases, and tests that encode them</li><li>Switch to plan mode</li><li>Ask Claude to be careful with locales</li></ol>
+<details><summary>Answer</summary><p><b>B.</b> Concrete examples and tests beat prose descriptions.</p></details></div>
+
+<div class="q"><p><b>2.10</b> A developer asks Claude to add rate limiting to the public API but hasn’t decided per-user versus per-IP limits, behaviour when Redis is down, or burst allowances. Best approach?</p>
+<ol type="A"><li>Let Claude choose sensible defaults and adjust later</li><li>Ask Claude to interview them first: have it raise the design questions before implementing</li><li>Implement all variants behind flags</li><li>Use direct execution with a detailed guess at requirements</li></ol>
+<details><summary>Answer</summary><p><b>B.</b> The interview pattern surfaces non-obvious decisions such as failure modes.</p></details></div>
+
+<!-- ============ SCENARIO 3 ============ -->
+<h2 id="s3">Scenario 3: Multi-agent research system</h2>
+<div class="setup">
+<p>A coordinator agent produces cited research reports. It delegates via the <code>Task</code> tool to three subagents: <b>web-search</b> (tools: <code>web_search</code>, <code>fetch_url</code>), <b>doc-analysis</b> (reads PDFs supplied by the user) and <b>synthesis</b> (writes the report). The report must be complete and every claim must be cited.</p>
+<p>Current coordinator prompt (excerpt):</p>
+<pre>Step 1: Call web-search with the user's topic.
+Step 2: Wait for results.
+Step 3: Call doc-analysis.
+Step 4: Call synthesis and tell it to write the report.
+...
+Step 14: Return the report.</pre>
+</div>
+
+<div class="q"><p><b>3.1</b> Web-search and doc-analysis return detailed results to the coordinator. Synthesis then writes a report full of general statements and almost no citations. Most likely cause?</p>
+<ol type="A"><li>Synthesis has too low a <code>max_tokens</code></li><li>The coordinator tells synthesis to “write the report” but doesn’t include the subagents’ findings and sources in its prompt</li><li>Synthesis should have direct access to web-search’s memory</li><li>Synthesis needs <code>web_search</code> so it can find sources itself</li></ol>
+<details><summary>Answer</summary><p><b>B.</b> Subagents start with empty context. C assumes shared memory that doesn’t exist; D duplicates work and loses the original sources.</p></details></div>
+
+<div class="q"><p><b>3.2</b> A topic covers four independent regions. The coordinator runs web-search four times, one after another, and the job takes 11 minutes. Best change?</p>
+<ol type="A"><li>Send all four regions to one web-search call</li><li>Have the coordinator emit four <code>Task</code> calls in a single response so they run in parallel</li><li>Use the Message Batches API for the searches</li><li>Reduce each search’s depth</li></ol>
+<details><summary>Answer</summary><p><b>B.</b> Several <code>Task</code> calls in one turn run concurrently. Batches have no latency guarantee and no multi-turn tool use.</p></details></div>
+
+<div class="q"><p><b>3.3</b> For novel topics, the 14-step coordinator prompt produces poor reports: it never revisits weak sections and can’t adapt when a search returns little. Best redesign?</p>
+<ol type="A"><li>Add more steps for the edge cases you’ve seen</li><li>Rewrite the coordinator prompt around goals and quality criteria (coverage, citation, confidence), and let it evaluate the synthesis and re-delegate where it falls short</li><li>Replace the coordinator with a fixed code pipeline</li><li>Give synthesis the coordinator’s role as well</li></ol>
+<details><summary>Answer</summary><p><b>B.</b> Coordinators should be told what good looks like, not a rigid script, and should run an evaluate-and-reroute loop.</p></details></div>
+
+<div class="q"><p><b>3.4</b> For “AI’s impact on creative industries”, the coordinator creates subtasks only for image generation and digital art. Reviewers say music, film and writing are missing. Where is the root cause?</p>
+<ol type="A"><li>web-search’s queries are too narrow</li><li>The coordinator’s decomposition is too narrow</li><li>Synthesis is dropping sections</li><li>The model lacks knowledge of music</li></ol>
+<details><summary>Answer</summary><p><b>B.</b> The subagents did what they were given. Decomposition is the coordinator’s job.</p></details></div>
+
+<div class="q"><p><b>3.5</b> web-search times out on the music subtopic. It currently returns <code>{"status":"error","message":"search unavailable"}</code>, and the coordinator responds by failing the whole report. Which design is best?</p>
+<ol type="A"><li>web-search retries until it succeeds</li><li>web-search retries locally once or twice, then returns a structured partial failure (failure type, query tried, partial results, alternative queries, coverage impact); the coordinator continues and marks music as partial coverage</li><li>web-search returns an empty result so the report still completes</li><li>The coordinator fails the report but sends a clearer error to the user</li></ol>
+<details><summary>Answer</summary><p><b>B.</b> Local recovery, then structured propagation and annotated gaps. A wastes time; C is silent suppression; D throws away good work.</p></details></div>
+
+<div class="q"><p><b>3.6</b> Exhibit from a web-search result: <code>{"results": []}</code>. The report says “No research exists on AI in music licensing.” Later you find the search API had returned HTTP 503. What should change?</p>
+<ol type="A"><li>The coordinator should treat every empty result as a possible failure and retry</li><li>web-search should return <code>isError</code> with a transient category on failure and reserve empty results for real “no matches”</li><li>Synthesis should never state that research doesn’t exist</li><li>Add a second search engine</li></ol>
+<details><summary>Answer</summary><p><b>B.</b> Access failures must be distinguishable from valid empty results. A wastes retries on real empty results.</p></details></div>
+
+<div class="q"><p><b>3.7</b> Two sources disagree: one says 12% of streamed tracks are AI-assisted (Spotify report, March 2024, automated classification), the other says 8% (industry survey, July 2024, 500 labels). What should the subagent return?</p>
+<ol type="A"><li>The figure from the more authoritative source</li><li>The average, 10%</li><li>Both values with source, date and methodology, <code>conflict_detected: true</code>, and a possible explanation</li><li>Neither value, to avoid confusion</li></ol>
+<details><summary>Answer</summary><p><b>C.</b> Keep conflicts with attribution; let the coordinator reconcile.</p></details></div>
+
+<div class="q"><p><b>3.8</b> Reviewers flag “contradictions”: one paragraph says 10% adoption, another says 15%. The sources were from 2023 and 2024. What prevents this?</p>
+<ol type="A"><li>Require subagents to include publication dates with each claim, so synthesis can present change over time</li><li>Use only the newest source for any statistic</li><li>Ask synthesis to resolve contradictions</li><li>Remove statistics older than a year</li></ol>
+<details><summary>Answer</summary><p><b>A.</b> Without dates, growth reads as contradiction.</p></details></div>
+
+<div class="q"><p><b>3.9</b> The final report’s claims are correct but most have no citation. Subagents return prose summaries. Best fix?</p>
+<ol type="A"><li>Ask synthesis to add citations at the end</li><li>Require subagents to return structured claim → source mappings (claim, quote, URL, source name, date) and require synthesis to keep them</li><li>Run a separate citation-finder agent after synthesis</li><li>Cite the search engine as the source</li></ol>
+<details><summary>Answer</summary><p><b>B.</b> Attribution is lost when summaries drop the link between claim and source; keep it structured from the start. C tries to reconstruct what was thrown away.</p></details></div>
+
+<div class="q"><p><b>3.10</b> The doc-analysis subagent was given <code>fetch_url</code> “just in case”. It now fetches random web pages and mixes them into its analysis of the user’s PDFs. Fix?</p>
+<ol type="A"><li>Tell doc-analysis in its prompt not to browse</li><li>Remove <code>fetch_url</code> from doc-analysis; give it only the tools for its role</li><li>Add a hook that logs every fetch</li><li>Have synthesis filter web content out</li></ol>
+<details><summary>Answer</summary><p><b>B.</b> Agents with tools outside their role misuse them. Scope tools by role.</p></details></div>
+
+<div class="q"><p><b>3.11</b> An engineer proposes letting web-search send results directly to synthesis, skipping the coordinator, to save time. What’s the main downside?</p>
+<ol type="A"><li>Subagents can’t communicate technically</li><li>You lose the coordinator’s observability, validation and error handling over what flows between agents</li><li>It would cost more tokens</li><li>Synthesis would run in parallel</li></ol>
+<details><summary>Answer</summary><p><b>B.</b> In hub-and-spoke, all communication goes through the coordinator for control and observability.</p></details></div>
+
+<!-- ============ SCENARIO 4 ============ -->
+<h2 id="s4">Scenario 4: Developer productivity agent</h2>
+<div class="setup">
+<p>An internal agent helps engineers explore an unfamiliar 3,000-file Java and Python codebase, generate boilerplate and automate routine tasks. It uses Claude Code’s built-in tools (Read, Write, Edit, Bash, Grep, Glob) and two MCP servers: an internal <code>code-search</code> server that indexes all 40 company repositories, and a <code>db</code> server for the reporting database. Sessions often run for hours.</p>
+</div>
+
+<div class="q"><p><b>4.1</b> An engineer asks: “How does a refund move through the system?” The agent starts reading files one by one and runs out of context after 140 files. Better strategy?</p>
+<ol type="A"><li>Use a model with a larger context window</li><li>Grep for entry points (for example <code>refund</code> handlers), Read those, then Grep for their callers and follow the flow incrementally</li><li>Glob all <code>*.java</code> files and Read them in batches</li><li>Ask the engineer for the list of relevant files</li></ol>
+<details><summary>Answer</summary><p><b>B.</b> Build understanding incrementally from entry points.</p></details></div>
+
+<div class="q"><p><b>4.2</b> Which pairing of task to tool is correct? Task (i): list every Flyway migration file under any <code>db/migration</code> folder. Task (ii): find every file that imports <code>PaymentGatewayClient</code>.</p>
+<ol type="A"><li>(i) Grep, (ii) Glob</li><li>(i) Glob, (ii) Grep</li><li>Both Grep</li><li>Both Read</li></ol>
+<details><summary>Answer</summary><p><b>B.</b> Glob matches paths; Grep searches content.</p></details></div>
+
+<div class="q"><p><b>4.3</b> <code>calculateFee</code> is defined in <code>billing/core</code> but re-exported as <code>fee</code> from <code>billing/index.py</code>. A Grep for <code>calculateFee</code> finds only the definition and one test. How do you find real callers?</p>
+<ol type="A"><li>Conclude it is unused</li><li>Read <code>billing/index.py</code> to see the re-export, then Grep for imports of <code>fee</code> from that module</li><li>Glob for <code>*fee*</code> files</li><li>Ask the agent to guess likely callers</li></ol>
+<details><summary>Answer</summary><p><b>B.</b> Trace usage through wrapper modules.</p></details></div>
+
+<div class="q"><p><b>4.4</b> The agent always uses built-in Grep for cross-team questions (“who else calls the auth API?”) and answers from the local repo only. The <code>code-search</code> MCP tool would give the full picture. First fix?</p>
+<ol type="A"><li>Disable Grep</li><li>Strengthen the <code>code-search</code> description: it searches all 40 repos, and should be used for any question about other teams or services</li><li>Ask engineers to mention “code-search” in prompts</li><li>Index the other repos locally</li></ol>
+<details><summary>Answer</summary><p><b>B.</b> Agents prefer built-in tools unless the MCP description shows a clear advantage. A removes a tool that’s right for local search.</p></details></div>
+
+<div class="q"><p><b>4.5</b> Before every reporting query, the agent runs 8–12 exploratory <code>db</code> calls to discover table and column names. What would reduce this most?</p>
+<ol type="A"><li>Expose the schema as an MCP resource the agent can read</li><li>Allow more tool calls per task</li><li>Add the full schema to every user message</li><li>Cache the exploratory calls</li></ol>
+<details><summary>Answer</summary><p><b>A.</b> Resources give the agent a map without action calls.</p></details></div>
+
+<div class="q"><p><b>4.6</b> Three hours into investigating a memory leak, the agent starts saying things like “typically, caches in services like this are unbounded” instead of naming the class it found an hour ago. What helps most? (Select 2)</p>
+<ol type="A"><li>Have the agent record key findings (classes, line numbers, measurements) in a scratchpad file and consult it</li><li>Delegate further file exploration to subagents that return short summaries</li><li>Tell the agent to be more specific</li><li>Re-read all previously opened files</li></ol>
+<details><summary>Answer</summary><p><b>A and B.</b> Signs of context degradation: persist findings outside the context and isolate verbose exploration.</p></details></div>
+
+<div class="q"><p><b>4.7</b> An Edit to rename a parameter fails because the snippet <code>def process(self, data):</code> appears four times in the file. What should the agent do?</p>
+<ol type="A"><li>Read the file, change the right occurrence, and Write the full file back</li><li>Use Bash with <code>sed</code> to replace all four</li><li>Give up and tell the engineer</li><li>Retry Edit until it works</li></ol>
+<details><summary>Answer</summary><p><b>A.</b> The documented fallback when an Edit match isn’t unique. B changes the wrong occurrences.</p></details></div>
+
+<div class="q"><p><b>4.8</b> Yesterday an engineer ran a named session, <code>leak-investigation</code>. Overnight, two teammates merged a refactor touching the cache module. Today they want to continue. Best approach?</p>
+<ol type="A"><li><code>claude --resume leak-investigation</code> and carry on</li><li>Start a new session with a short structured summary of yesterday’s findings, or resume and tell the agent exactly which files changed so it re-reads them</li><li><code>--fork-session</code> from yesterday’s session</li><li>Run <code>/compact</code> then continue</li></ol>
+<details><summary>Answer</summary><p><b>B.</b> Stale tool results mislead. Forking carries the same stale context.</p></details></div>
+
+<div class="q"><p><b>4.9</b> After mapping the leak, the engineer wants to try two fixes, an LRU cache and weak references, without one attempt polluting the other. Use:</p>
+<ol type="A"><li>Two fresh sessions with no history</li><li><code>fork_session</code> (or <code>--resume ... --fork-session</code>) from the investigation session, one fork per approach</li><li>One session, trying both in turn</li><li>Plan mode</li></ol>
+<details><summary>Answer</summary><p><b>B.</b> Forks share the investigation context and then diverge independently.</p></details></div>
+
+<div class="q"><p><b>4.10</b> One engineer wants to try an experimental MCP server for profiling data without affecting anyone else. Where should it go?</p>
+<ol type="A"><li>The project <code>.mcp.json</code></li><li>Their user config, <code>~/.claude.json</code></li><li>The root CLAUDE.md</li><li><code>.claude/settings.json</code></li></ol>
+<details><summary>Answer</summary><p><b>B.</b> Personal and experimental servers live in user scope.</p></details></div>
+
+<!-- ============ SCENARIO 5 ============ -->
+<h2 id="s5">Scenario 5: Claude Code for continuous integration</h2>
+<div class="setup">
+<p>Your platform team runs Claude Code in GitHub Actions to review every pull request, post inline comments and generate missing tests. About 300 PRs a week. Developers have started ignoring the bot. Current job step:</p>
+<pre>- run: claude "Review this PR and comment on problems. Be thorough."</pre>
+<p>A separate nightly job runs the same review over the whole repository to produce a tech-debt report.</p>
+</div>
+
+<div class="q"><p><b>5.1</b> The job sometimes runs until the 6-hour Actions timeout with no output. Most likely fix?</p>
+<ol type="A"><li>Increase the Actions timeout</li><li>Run Claude Code with <code>-p</code> so it runs non-interactively and exits</li><li>Add <code>--resume</code></li><li>Run the review in plan mode</li></ol>
+<details><summary>Answer</summary><p><b>B.</b> Without print mode it waits for interactive input.</p></details></div>
+
+<div class="q"><p><b>5.2</b> You want each finding posted as an inline comment on the right file and line. How should output be produced?</p>
+<ol type="A"><li>Ask for “JSON please” in the prompt and parse the text</li><li><code>--output-format json</code> with <code>--json-schema</code> defining file, line, severity and message; read <code>structured_output</code></li><li>Parse the Markdown output with regex</li><li>Have Claude call the GitHub API itself through Bash</li></ol>
+<details><summary>Answer</summary><p><b>B.</b> Schema-validated output is reliably parseable.</p></details></div>
+
+<div class="q"><p><b>5.3</b> Survey: developers ignore the bot because 70% of comments are naming and style nitpicks, so they also miss its real security findings. Best first change?</p>
+<ol type="A"><li>Change “Be thorough” to “Be conservative”</li><li>Define explicit criteria for what to report (bugs, security, data loss) and what not to (style, naming, minor wording), and temporarily switch off the noisy categories</li><li>Post only findings with self-rated confidence above 0.9</li><li>Limit the bot to three comments per PR</li></ol>
+<details><summary>Answer</summary><p><b>B.</b> False positives destroy trust in the true positives; explicit categorical criteria fix them. A is still vague; C relies on poor calibration; D drops real findings arbitrarily.</p></details></div>
+
+<div class="q"><p><b>5.4</b> Severity labels are inconsistent: an off-by-one in sorting is “critical” on one PR, “low” on another. Fix?</p>
+<ol type="A"><li>Define each severity level with a concrete code example in the prompt</li><li>Remove severity</li><li>Let developers relabel</li><li>Use a higher-tier model</li></ol>
+<details><summary>Answer</summary><p><b>A.</b> Explicit criteria with examples per level.</p></details></div>
+
+<div class="q"><p><b>5.5</b> PRs touching 15–20 files get detailed comments on the first few files and shallow or no comments on the rest. A pattern is flagged in one file and passed in another. Best fix?</p>
+<ol type="A"><li>Review each file in its own pass, then run a separate integration pass for cross-file issues</li><li>Increase <code>--max-turns</code></li><li>Tell Claude to give every file equal attention</li><li>Split large PRs by policy</li></ol>
+<details><summary>Answer</summary><p><b>A.</b> Multi-pass review removes attention dilution. D may be good practice but doesn’t fix the review design.</p></details></div>
+
+<div class="q"><p><b>5.6</b> When a developer pushes fixes, the bot re-posts all its old comments, including ones already fixed. Fix?</p>
+<ol type="A"><li>Include the previous review’s findings in context and instruct Claude to report only new or still-unresolved issues</li><li>Review only the latest commit’s diff with no history</li><li>Delete all bot comments before each run</li><li>Run the review only once per PR</li></ol>
+<details><summary>Answer</summary><p><b>A.</b> B misses issues spanning commits; D misses new issues.</p></details></div>
+
+<div class="q"><p><b>5.7</b> Some teams use Claude Code to write a feature and then the same session to review it before opening the PR. Those PRs have more bugs reaching production. Why, and what fixes it?</p>
+<ol type="A"><li>The session is out of tokens; use <code>/compact</code> before reviewing</li><li>The generating session is anchored to its own reasoning; review with an independent instance that has no generation context</li><li>Reviews need plan mode</li><li>Review with the same session but a stricter prompt</li></ol>
+<details><summary>Answer</summary><p><b>B.</b></p></details></div>
+
+<div class="q"><p><b>5.8</b> One night a run loops on a huge generated file and costs $140. You want to cap unattended runs. Use:</p>
+<ol type="A"><li><code>--max-turns</code> and <code>--max-budget-usd</code></li><li>A prompt line saying “keep it brief”</li><li>The Batch API</li><li><code>--output-format json</code></li></ol>
+<details><summary>Answer</summary><p><b>A.</b> Both are print-mode limits for unattended runs.</p></details></div>
+
+<div class="q"><p><b>5.9</b> To focus the reviewer, someone replaced the default prompt with <code>--system-prompt "Only report security issues"</code>. Now Claude handles tools poorly and ignores repository conventions it used to follow. Better option?</p>
+<ol type="A"><li><code>--append-system-prompt "Only report security issues"</code>, which keeps Claude Code’s built-in instructions</li><li>Put the instruction in the user prompt and keep <code>--system-prompt</code></li><li>Add more detail to <code>--system-prompt</code></li><li>Remove CLAUDE.md</li></ol>
+<details><summary>Answer</summary><p><b>A.</b> <code>--system-prompt</code> replaces the defaults; appending adds to them.</p></details></div>
+
+<div class="q"><p><b>5.10</b> Security asks: could a malicious PR weaken the review by editing the review instructions in the same PR? Review-only rules live in <code>REVIEW.md</code>. What is true?</p>
+<ol type="A"><li>Yes; the review reads <code>REVIEW.md</code> from the PR branch</li><li>No; Code Review reads <code>REVIEW.md</code> from the base branch, so a PR can’t change its own review rules</li><li>Only if the PR also edits CLAUDE.md</li><li>Only if it edits <code>.mcp.json</code></li></ol>
+<details><summary>Answer</summary><p><b>B.</b></p></details></div>
+
+<div class="q"><p><b>5.11</b> The nightly tech-debt report and the per-PR review both use synchronous calls. Finance asks you to cut cost without slowing developers. What do you change?</p>
+<ol type="A"><li>Move both to the Message Batches API</li><li>Move the nightly report to the Message Batches API; keep the PR review synchronous</li><li>Move the PR review to batches; keep nightly synchronous</li><li>Keep both synchronous but use a smaller model for PRs</li></ol>
+<details><summary>Answer</summary><p><b>B.</b> Batches save 50% but can take up to 24 hours, so they suit non-blocking work only.</p></details></div>
+
+<div class="q"><p><b>5.12</b> Generated tests duplicate existing ones, ignore the shared fixtures in <code>tests/fixtures</code>, and use a different assertion style. What helps most? (Select 2)</p>
+<ol type="A"><li>Document testing standards and available fixtures in CLAUDE.md</li><li>Include the existing test files for the module in context when generating</li><li>Generate tests with a higher temperature for variety</li><li>Generate tests in a nightly batch</li></ol>
+<details><summary>Answer</summary><p><b>A and B.</b></p></details></div>
+
+<!-- ============ SCENARIO 6 ============ -->
+<h2 id="s6">Scenario 6: Structured data extraction</h2>
+<div class="setup">
+<p>A finance operations team extracts fields from supplier invoices, receipts and contracts (PDF and scanned text) into a JSON schema, then loads them into the ERP. Volume: about 40,000 documents a month, arriving in daily drops. Extraction uses a <code>tool_use</code> tool with a strict JSON schema. Current schema excerpt:</p>
+<pre>"required": ["vendor","invoice_number","invoice_date",
+             "due_date","currency","total","category"],
+"category": {"enum": ["hardware","software","services"]}</pre>
+</div>
+
+<div class="q"><p><b>6.1</b> About 18% of invoices have no due date. On those, the output contains plausible but invented dates, often invoice date + 30 days. Fix?</p>
+<ol type="A"><li>Make <code>due_date</code> nullable and not required, and instruct the model to return null when the document doesn’t state one</li><li>Add a regex validator for dates</li><li>Retry until the model finds a due date</li><li>Add “do not hallucinate” to the prompt</li></ol>
+<details><summary>Answer</summary><p><b>A.</b> Required fields push the model to fabricate.</p></details></div>
+
+<div class="q"><p><b>6.2</b> Every output parses and matches the schema, yet 4% of invoices have a <code>total</code> that doesn’t equal the sum of line items. What should you add?</p>
+<ol type="A"><li>A stricter schema with numeric ranges</li><li>A validation step that checks the arithmetic and, on failure, retries with the document, the previous extraction and the exact discrepancy (“total 150.00 but line items sum to 145.00”)</li><li>Switch from strict tools to free-text JSON</li><li>Raise <code>max_tokens</code></li></ol>
+<details><summary>Answer</summary><p><b>B.</b> Strict schemas fix syntax, not semantics. Retry with specific feedback.</p></details></div>
+
+<div class="q"><p><b>6.3</b> You want to detect total mismatches inside the extraction itself, without a second call. Which schema design does that?</p>
+<ol type="A"><li>Extract both <code>stated_total</code> and <code>calculated_total</code> (sum of line items) plus <code>conflict_detected</code></li><li>Extract only the calculated total</li><li>Extract only the stated total</li><li>Add a <code>confidence</code> field to <code>total</code></li></ol>
+<details><summary>Answer</summary><p><b>A.</b> Self-correction by capturing both values.</p></details></div>
+
+<div class="q"><p><b>6.4</b> For contracts, validation keeps failing on <code>renewal_terms</code>, which the contract says are “as per Annex B”. Annex B is a separate file that isn’t sent. Retries with feedback haven’t helped. Why, and what now?</p>
+<ol type="A"><li>Feedback isn’t specific enough; make it more detailed</li><li>Retry can’t recover information that isn’t in the input; supply Annex B, or return null and route the document to human review</li><li>Raise the temperature on retries</li><li>Force the tool with <code>tool_choice</code></li></ol>
+<details><summary>Answer</summary><p><b>B.</b></p></details></div>
+
+<div class="q"><p><b>6.5</b> 9% of documents are things like cloud usage fees or training courses, and they get forced into “services” or “software”. Finance needs accurate categories. Best schema change?</p>
+<ol type="A"><li>Add <code>"other"</code> with a <code>category_detail</code> string, and <code>"unclear"</code> for documents the model can’t classify confidently</li><li>Remove the enum and use free text</li><li>Add 20 more specific enum values</li><li>Default unknown documents to “services”</li></ol>
+<details><summary>Answer</summary><p><b>A.</b> Keeps structure while capturing what falls outside it.</p></details></div>
+
+<div class="q"><p><b>6.6</b> The pipeline has three extraction tools: <code>extract_invoice</code>, <code>extract_receipt</code>, <code>extract_contract</code>. Document type isn’t known in advance, and occasionally the model replies in prose instead of calling a tool. Which <code>tool_choice</code> fits?</p>
+<ol type="A"><li><code>{"type":"auto"}</code></li><li><code>{"type":"any"}</code></li><li><code>{"type":"tool","name":"extract_invoice"}</code></li><li><code>{"type":"none"}</code></li></ol>
+<details><summary>Answer</summary><p><b>B.</b> It must call a tool and can still pick the right one. Note: on the newest models the API rejects <code>any</code>; the exam tests it as described here.</p></details></div>
+
+<div class="q"><p><b>6.7</b> You add a step that must run first on every document: <code>extract_metadata</code> (document type, language, page count), before any other extraction. How do you guarantee it?</p>
+<ol type="A"><li><code>tool_choice: {"type":"tool","name":"extract_metadata"}</code> on the first call</li><li>Put “call extract_metadata first” in the system prompt</li><li><code>tool_choice: any</code></li><li>List <code>extract_metadata</code> first in the tools array</li></ol>
+<details><summary>Answer</summary><p><b>A.</b> Forced selection guarantees the first step.</p></details></div>
+
+<div class="q"><p><b>6.8</b> Dates come out as “12/03/2025”, “March 12, 2025” and “yesterday”; amounts as “1,250”, “$1.25k” and “twelve hundred fifty dollars”. All valid JSON. Fix?</p>
+<ol type="A"><li>Add normalisation rules to the prompt (ISO 8601 dates, resolve relative dates to absolute, numeric amount plus currency code), with a couple of examples</li><li>Change the schema type of amounts to string</li><li>Post-process with a regex library</li><li>Use a stricter schema</li></ol>
+<details><summary>Answer</summary><p><b>A.</b> Normalisation rules and examples prevent semantically inconsistent values.</p></details></div>
+
+<div class="q"><p><b>6.9</b> Extraction is accurate on single-table invoices but poor on invoices with line items spread across pages and on receipts with handwritten totals. Best improvement?</p>
+<ol type="A"><li>Few-shot examples of correct extraction from each of these layouts</li><li>A longer description of all possible layouts</li><li>A separate model for each layout</li><li>Ask the model to be careful with multi-page documents</li></ol>
+<details><summary>Answer</summary><p><b>A.</b> Examples across document structures generalise better than descriptions.</p></details></div>
+
+<div class="q"><p><b>6.10</b> The daily drop of about 1,300 documents is processed synchronously. Results are needed by 9 AM the next day. Best cost move?</p>
+<ol type="A"><li>Use the Message Batches API with a <code>custom_id</code> per document</li><li>Keep synchronous but run in parallel</li><li>Use a smaller model</li><li>Process only half the documents</li></ol>
+<details><summary>Answer</summary><p><b>A.</b> 50% savings for non-blocking work within the 24-hour window.</p></details></div>
+
+<div class="q"><p><b>6.11</b> A batch of 1,300 returns 1,276 successes. 24 failed with context-limit errors, all 200+ page contracts. What next?</p>
+<ol type="A"><li>Resubmit all 1,300 with a larger model</li><li>Identify the 24 by <code>custom_id</code>, split those contracts into chunks, and resubmit only them</li><li>Drop the 24 and report the rest</li><li>Process the 24 by hand every day</li></ol>
+<details><summary>Answer</summary><p><b>B.</b></p></details></div>
+
+<div class="q"><p><b>6.12</b> A new client contract requires results within 30 hours of document arrival. Batches can take up to 24 hours. What submission rule meets it?</p>
+<ol type="A"><li>Submit each batch no later than 6 hours after the documents arrive</li><li>Submit once a day at midnight</li><li>Submit within 24 hours of arrival</li><li>Submit whenever 1,000 documents accumulate</li></ol>
+<details><summary>Answer</summary><p><b>A.</b> 30 − 24 = 6 hours. B and D can exceed the deadline.</p></details></div>
+
+<div class="q"><p><b>6.13</b> Overall field accuracy is 97% on a 2,000-document validation set, and management wants to remove human review. What should you check first?</p>
+<ol type="A"><li>Accuracy broken down by document type and by field, before automating anything</li><li>Nothing; 97% exceeds the 95% target</li><li>Accuracy on a fresh random sample of 50</li><li>Ask the model to rate its own reliability</li></ol>
+<details><summary>Answer</summary><p><b>A.</b> Aggregates hide weak segments; handwritten receipts might be at 60%.</p></details></div>
+
+<div class="q"><p><b>6.14</b> You decide to automate high-confidence fields and send low-confidence ones to reviewers. How do you make the routing trustworthy over time? (Select 2)</p>
+<ol type="A"><li>Calibrate field-level confidence thresholds on a labelled validation set</li><li>Keep stratified random sampling of high-confidence output to catch new error patterns</li><li>Use the model’s confidence scores as-is with a 0.8 cut-off</li><li>Stop measuring once thresholds are set</li></ol>
+<details><summary>Answer</summary><p><b>A and B.</b></p></details></div>
+
+</main>
+</body>
+</html>
